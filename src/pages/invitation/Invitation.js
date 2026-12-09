@@ -27,11 +27,11 @@ import MoreVertIcon from "@material-ui/icons/MoreVert";
 export const StyledTableCell = withStyles((theme) => ({
   head: {
     backgroundColor: theme.palette.background.default,
-    color: "grey",
+    color: theme.palette.text.secondary,
     fontWeight: 500,
   },
   body: {
-    color: "#555",
+    color: theme.palette.text.secondary,
     fontSize: 14,
   },
 }))(TableCell);

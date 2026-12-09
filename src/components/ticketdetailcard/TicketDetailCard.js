@@ -20,7 +20,7 @@ const useStyles = makeStyles((theme) => ({
       marginBottom: theme.spacing(2)
     },
     labelStyle: {
-      color: 'black',
+      color: theme.palette.text.primary,
       fontWeight: 'bolder',
       textAlign: 'start',
       marginBottom: theme.spacing(2)
@@ -35,15 +35,15 @@ const useStyles = makeStyles((theme) => ({
     styleParagraph: {
       
       fontSize: '16px',
-      color: 'black',
+      color: theme.palette.text.primary,
       fontWeight: 'bolder'
     },
     styleGridText: {
-      color: '#0057fa',
+      color: theme.palette.primary.main,
       fontWeight: 'bolder'
     },
     styleGridValue: {
-      color: 'gray',
+      color: theme.palette.text.secondary,
       fontWeight: 'bolder'
     },
     headerText: {
@@ -55,9 +55,9 @@ const useStyles = makeStyles((theme) => ({
   },
   styledGrid: {
     fontSize: '16px',
-    color: 'black',
+    color: theme.palette.text.primary,
     fontWeight: 'bolder',
-    backgroundColor: 'gray',
+    backgroundColor: theme.palette.background.neutral,
     margin: '0',
     padding: '0'
   },
@@ -67,9 +67,9 @@ const useStyles = makeStyles((theme) => ({
     },
     style1: {
       fontSize: '16px',
-      color: 'black',
+      color: theme.palette.text.primary,
       fontWeight: 'bolder',
-      backgroundColor: '#f4f4f4',
+      backgroundColor: theme.palette.background.neutral,
       padding: '2%'
     },
     agentGrid: {
@@ -79,7 +79,7 @@ const useStyles = makeStyles((theme) => ({
       padding: '2%'
     },
     spanStyle: {
-      color: '#0057fa'
+      color: theme.palette.primary.main
     }
   }));
 

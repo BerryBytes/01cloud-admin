@@ -9,7 +9,7 @@ const useStyles = makeStyles((theme) => ({
   styleParagraph: {
     
     fontSize: "16px",
-    color: "black",
+    color: theme.palette.text.primary,
     fontWeight: "bolder",
   },
   divStyling: {
@@ -21,14 +21,14 @@ const useStyles = makeStyles((theme) => ({
   },
   style1: {
     fontSize: "14px",
-    color: "black",
+    color: theme.palette.text.primary,
     
-    backgroundColor: "#f4f4f4",
+    backgroundColor: theme.palette.background.tableHead,
     padding: "4px",
   },
   otherAction: {
     fontSize: "14px",
-    color: "black",
+    color: theme.palette.text.primary,
     
     padding: "4px",
   },

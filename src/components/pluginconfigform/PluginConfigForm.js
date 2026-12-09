@@ -10,6 +10,7 @@ import {
   MenuItem,
   InputLabel,
 } from "@material-ui/core";
+import { useTheme } from "@material-ui/core/styles";
 import Visibility from "@material-ui/icons/Visibility";
 import VisibilityOff from "@material-ui/icons/VisibilityOff";
 import _ from "lodash";
@@ -20,6 +21,7 @@ import { uploadFile } from "../../pages/common/redux/actions";
 import { connect } from "react-redux";
 
 export const PropertyRow = (props) => {
+  const theme = useTheme();
   const objKeys = props.data && Object.keys(props.data);
   return (
     <>
@@ -30,7 +32,7 @@ export const PropertyRow = (props) => {
               ? { background: "" }
               : props.index % 2
               ? { background: "" }
-              : { background: "#f5f5f5" }
+              : { background: theme.palette.background.tableHead }
           }
         >
           {props.sectionName && (

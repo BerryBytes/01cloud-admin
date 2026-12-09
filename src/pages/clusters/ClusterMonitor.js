@@ -15,6 +15,7 @@ import {
 } from "@material-ui/core";
 import ExpandMoreIcon from "@material-ui/icons/ExpandMore";
 import { makeStyles } from "@material-ui/styles";
+import { useTheme } from "@material-ui/core/styles";
 import clsx from "clsx";
 import React, { useEffect, useState } from "react";
 import { connect } from "react-redux";
@@ -70,6 +71,7 @@ export const ClusterMonitor = (props) => {
   const [range, setRange] = useState(60);
   
   const classes = useStyles();
+  const theme = useTheme();
   
   const makeApiCall = minutes => {
     let _id = props.clusterId;
@@ -130,7 +132,7 @@ export const ClusterMonitor = (props) => {
                   (props?.clusterInsights?.cpu_usages && props?.clusterInsights?.disk_usages && props?.clusterInsights?.memory_usages) && (
                     <CheckCircleSharpIcon
                       fontSize="12"
-                      style={{ color: "green" }}
+                      style={{ color: theme.palette.success.main }}
                     />
                   )
                 }

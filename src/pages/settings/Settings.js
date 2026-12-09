@@ -9,12 +9,14 @@ import {
   Typography,
 } from "@material-ui/core";
 import React, { useEffect } from "react";
+import { useTheme } from "@material-ui/core/styles";
 import { connect } from "react-redux";
 import UserQuota from "./quota/quota";
 import { fetchEmailContent, fetchEmailTemplates } from "./redux/action";
 
 function Settings(props) {
   const { emailTemplate } = props;
+  const theme = useTheme();
 
   useEffect(() => {
     props.fetchEmailTemplates();
@@ -44,7 +46,7 @@ function Settings(props) {
                     key={email}
                     button
                     onClick={() => handleClickEmail(email)}
-                    style={{ border: "0.01px solid lightgray", margin: "5px" }}
+                    style={{ border: `0.01px solid ${theme.palette.divider}`, margin: "5px" }}
                   >
                     <Typography variant="h5">{email.charAt(0).toUpperCase() + email.slice(1).replace(/_/g, " ")}</Typography>
                   </ListItem>

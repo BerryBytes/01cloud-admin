@@ -16,6 +16,7 @@ import AddRegistry from '../registry/AddRegistry';
 import AddCircleOutlineOutlinedIcon from '@material-ui/icons/AddCircleOutlineOutlined';
 import { useTranslation } from 'react-i18next';
 import { makeStyles } from "@material-ui/styles";
+import { useTheme } from "@material-ui/core/styles";
 import CheckCircleSharpIcon from "@material-ui/icons/CheckCircleSharp";
 import ExpandMoreIcon from "@material-ui/icons/ExpandMore";
 import EditIcon from "@material-ui/icons/Edit";
@@ -55,6 +56,7 @@ const ClusterRegistry = (props) => {
     const [editRegistry, setEditRegistry] = useState(false);
     
     const classes = useStyles()
+    const theme = useTheme()
     useEffect(() => {
         props.getRegistries();
     }, []);
@@ -247,7 +249,7 @@ const ClusterRegistry = (props) => {
                             <IconButton disabled style={{opacity: props?.cluster?.image_registry_id > 0 ? "1" : "0" }}>
                                 <CheckCircleSharpIcon
                                 fontSize="12"
-                                style={{ color: "green" }}
+                                style={{ color: theme.palette.success.main }}
                                 />
                             </IconButton>
                         )}

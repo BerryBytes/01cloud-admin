@@ -1,14 +1,12 @@
-import palette from '../palette';
-
-export default {
+export default (palette) => ({
   root: {
     '&$selected': {
-      backgroundColor: palette.background.default
+      backgroundColor: palette.background.hover,
     },
     '&$hover': {
       '&:hover': {
-        backgroundColor: palette.background.default
-      }
-    }
-  }
-};
+        backgroundColor: palette.background.hover,
+      },
+    },
+  },
+});

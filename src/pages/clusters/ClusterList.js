@@ -15,7 +15,7 @@ import { Typography, FormControlLabel, Switch,
 import CustomButton from '../../components/custombutton/CustomButton'
 import DateRangeOutlinedIcon from "@material-ui/icons/DateRangeOutlined";
 import MoreVertIcon from "@material-ui/icons/MoreVert";
-import { withStyles } from "@material-ui/core/styles";
+import { withStyles, useTheme } from "@material-ui/core/styles";
 import SettingsOutlinedIcon from '@material-ui/icons/SettingsOutlined';
 import PublicOutlinedIcon from '@material-ui/icons/PublicOutlined';
 import { connect } from 'react-redux';
@@ -43,7 +43,7 @@ const useStyles = (theme) => ({
     },
     svgicon: {
       fontSize: 14,
-      color: "#357dfd",
+      color: theme.palette.primary.main,
       marginRight: 5,
     },
     jobStatus: {
@@ -59,10 +59,14 @@ const useStyles = (theme) => ({
 
     projectListContainer:{
         marginBottom:theme.spacing(2),
+    },
+    backButton: {
+        color: theme.palette.primary.main,
     }
   });
 
   function StatusDOM(props) {
+    const theme = useTheme();
     let statusIndicator = "";
     if(props.type === AppConstants.ClusterStatus.Imported)
     {
@@ -79,7 +83,7 @@ const useStyles = (theme) => ({
                 statusIndicator = <Chip variant="outlined" color="primary"  label="Imported"/>
                 break;
             case AppConstants.ClusterStatus.Planned:
-                statusIndicator = <Chip variant="outlined" style={{ borderColor: "#ff9100", color: "#ff9100" }} label="Not Applied" />
+                statusIndicator = <Chip variant="outlined" style={{ borderColor: theme.palette.warning.main, color: theme.palette.warning.main }} label="Not Applied" />
                 break;
             default:
                 statusIndicator = ""
@@ -748,7 +752,7 @@ export class ClusterList extends Component {
                     <div className="m-b-20">
                         <ButtonBase 
                             onClick={this.state.mode === 2 ? this.handleBack : () => this.handleViewClusterDetails(this.state.currentCluster)} 
-                            style={{ color: "#357dfd" }}
+                            className={classes.backButton}
                         >
                             <ArrowBackIcon fontSize="small" />{" "}
                             <span className="jobNav">{this.state.mode === 2 ? t('Cluster.ClusterList.backToList') : t('Cluster.ClusterList.backToClusterDetails')}</span>

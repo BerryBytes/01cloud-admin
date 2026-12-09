@@ -3,7 +3,7 @@
 }
 
 .lineChartTitle {
-  color: grey;
+  color: var(--app-text-secondary);
   font-size: 0.9rem;
   font-weight: 500;
 }

@@ -1,19 +1,19 @@
 import React, { useEffect } from 'react';
 import { Card, CardContent, Grid, Typography, ButtonBase } from "@material-ui/core";
 import { connect } from "react-redux";
-import { makeStyles } from "@material-ui/styles";
+import { makeStyles } from "@material-ui/core/styles";
 import { getLbData } from "./redux/actions";
 import CustomButton from "../../components/custombutton/CustomButton";
 import BackdropLoader from "../../components/loader/BackdropLoader";
 
-const useStyles = makeStyles(() => ({
+const useStyles = makeStyles((theme) => ({
     root: {
         flexGrow: 1,
     }, 
     titleStyle: {
-      color: 'blue',
+      color: theme.palette.primary.main,
       '&:hover': {
-        color: 'darkblue',
+        color: theme.palette.primary.dark,
         cursor: 'pointer'
      }
     }

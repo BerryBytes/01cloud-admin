@@ -18,8 +18,8 @@
 .square {
   height: 3rem !important;
   width: 2rem !important;
-  background-color: #f6f8fa !important;
-  border: 1px solid lightgray;
+  background-color: var(--app-surface-muted) !important;
+  border: 1px solid var(--app-divider);
 }
 
 .pluginIcon {
@@ -38,12 +38,12 @@
 
 .pluginName {
   font-weight: 400;
-  color: rgb(52, 52, 61);
+  color: var(--app-text);
   font-size: 1.05rem;
 }
 
 .pluginSubDetails {
-  color: #43425d;
+  color: var(--app-text);
   opacity: 0.9;
   font-weight: 400;
   font-size: 0.8rem;
@@ -51,11 +51,11 @@
 }
 
 .horizontalLine {
-  border-top: 1px solid lightgray;
+  border-top: 1px solid var(--app-divider);
 }
 
 .containerTitles {
-  color: #555;
+  color: var(--app-text-secondary);
   font-weight: 500;
 }
 
@@ -72,5 +72,5 @@
 
 
 .versionTitlecard {
-  color: #0057fa!important;
+  color: var(--app-primary)!important;
 }

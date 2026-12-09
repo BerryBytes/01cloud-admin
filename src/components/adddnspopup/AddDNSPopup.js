@@ -36,12 +36,12 @@ import MuiTextField from "../../components/textfield/MuiTextField";
 import { validateRegex } from "../../helpers/utils";
 import Visibility from "@material-ui/icons/Visibility";
 import VisibilityOff from "@material-ui/icons/VisibilityOff";
-import { makeStyles } from "@material-ui/styles";
+import { makeStyles } from "@material-ui/core/styles";
 import BackdropLoader from "../loader/BackdropLoader";
 
-const useStyles = makeStyles(() => ({
+const useStyles = makeStyles((theme) => ({
   deleteButton: {
-    color: "rgba(255, 0, 0, 0.75)",
+    color: theme.palette.error.main,
     border: "1px solid",
   },
 }));

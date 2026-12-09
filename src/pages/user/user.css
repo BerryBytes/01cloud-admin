@@ -1,14 +1,14 @@
 .userInfoLink {
   text-decoration: none;
-  color: #8891f9 !important;
+  color: var(--app-primary) !important;
 }
 
 .activeClass {
-  color: green !important;
+  color: var(--app-success) !important;
 }
 
 .inactiveClass {
-  color: red !important;
+  color: var(--app-error) !important;
 }
 .m-b-20{
   margin-bottom: 20px!important;

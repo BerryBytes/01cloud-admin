@@ -3,9 +3,9 @@ import React, { Component } from 'react';
 import './emailinput.css';
 import { withTranslation } from 'react-i18next';
 
-const useStyles = () => ({
+const useStyles = (theme) => ({
     tagItem: {
-        backgroundColor: '#d4d5d6',
+        backgroundColor: theme.palette.background.neutral,
         
         fontSize: '14px',
         borderRadius: '30px',
@@ -16,7 +16,7 @@ const useStyles = () => ({
         margin: '0 0.3rem 0.3rem 0'
     },
     button: {
-        backgroundColor: 'white',
+        backgroundColor: theme.palette.background.paper,
         width: '22px',
         height: '22px',
         borderRadius: '50%',
