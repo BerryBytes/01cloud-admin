@@ -1,21 +1,21 @@
 import React from 'react';
 import { Paper, Grid } from '@material-ui/core';
 
-import { makeStyles } from '@material-ui/styles';
+import { makeStyles } from '@material-ui/core/styles';
 
 import { Link } from 'react-router-dom';
 
-const useStyles = makeStyles(() => ({
+const useStyles = makeStyles((theme) => ({
     root:{
         marginTop: 20
     },
     avatar: {
-        color: "blue",
-        backgroundColor: "red"
+        color: theme.palette.primary.main,
+        backgroundColor: theme.palette.error.main
     },
     shortTitle: {
-        background: "white",
-        border: "1px solid #0057fa",
+        background: theme.palette.background.paper,
+        border: `1px solid ${theme.palette.primary.main}`,
         borderRadius: "50%",
         display: "flex",
         justifyContent: "center",

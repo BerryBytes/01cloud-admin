@@ -2,7 +2,7 @@ import React from "react";
 
 import Chart from "react-apexcharts";
 
-import { makeStyles } from "@material-ui/styles";
+import { makeStyles, useTheme } from "@material-ui/core/styles";
 import {
   
   Paper,
@@ -33,6 +33,7 @@ const useStyles = makeStyles(() => ({
 export const TimeSeriesGraph = (props) => {
 
   const classes = useStyles();
+  const theme = useTheme();
 
   const series = [];
   const timeStamps = Object.entries(props.data)[0][1].values.map((a) =>
@@ -52,10 +53,17 @@ export const TimeSeriesGraph = (props) => {
   const data = {
     series: series,
     options: {
+      // Axis, label, tooltip and toolbar colours follow the light/dark theme.
+      theme: { mode: theme.palette.type },
       chart: {
         type: "area",
+        foreColor: theme.palette.text.secondary,
+        background: "transparent",
       },
-      colors: [props.color ?? "#1A73E8"],
+      grid: {
+        borderColor: theme.palette.divider,
+      },
+      colors: [props.color ?? theme.palette.primary.main],
       dataLabels: {
         enabled: false,
       },

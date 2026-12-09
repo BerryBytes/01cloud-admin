@@ -5,6 +5,7 @@ import HourglassEmptyOutlinedIcon from "@material-ui/icons/HourglassEmptyOutline
 import { AppConstants } from "../../constants/appconstants";
 import AdjustIcon from "@material-ui/icons/Adjust";
 import React from "react";
+import { useTheme } from "@material-ui/core/styles";
 
 export function StatusIndicator(props) {
   let statusIndicator = "";
@@ -159,6 +160,7 @@ export function StepStatusIndicatorPopUp(props) {
 }
 
 export function ClusterStatus(props) {
+  const theme = useTheme();
   let statusColor = "";
   let statusText = "";
   switch (props.status) {
@@ -167,35 +169,35 @@ export function ClusterStatus(props) {
       statusText = "Drafted";
       break;
     case AppConstants.ClusterStatus.Planning:
-      statusColor = "orange"; 
+      statusColor = theme.palette.warning.main; 
       statusText = "Planning";
       break;
     case AppConstants.ClusterStatus.Planned:
-      statusColor = "orange"; 
+      statusColor = theme.palette.warning.main; 
       statusText = "Planned";
       break;
     case AppConstants.ClusterStatus.Applying:
-      statusColor = "orange"; 
+      statusColor = theme.palette.warning.main; 
       statusText = "Applying";
       break;
     case AppConstants.ClusterStatus.Applied:
-      statusColor = "green"; 
+      statusColor = theme.palette.success.main; 
       statusText = "Active";
       break;
     case AppConstants.ClusterStatus.Destroyed:
-      statusColor = "red";
+      statusColor = theme.palette.error.main;
       statusText = "Destroyed";
       break;
     case AppConstants.ClusterStatus.Imported:
-      statusColor = "blue";
+      statusColor = theme.palette.info.main;
       statusText = "Imported";
       break;
     case AppConstants.ClusterStatus.PackageInstalling:
-      statusColor = "orange";
+      statusColor = theme.palette.warning.main;
       statusText = "Package Installing";
       break;
     case AppConstants.ClusterStatus.PackageInstalled:
-      statusColor = "green";
+      statusColor = theme.palette.success.main;
       statusText = "Active";
       break;
     default:
@@ -216,6 +218,7 @@ export function ClusterStatus(props) {
 }
 
 export function LoadbalancerStatusIndicator(props) {
+  const theme = useTheme();
   let icon, text, color;
   let iconStyle = { position: "absolute", fontSize: "20px" };
   let textStyle = { marginLeft: "25px" };
@@ -224,14 +227,14 @@ export function LoadbalancerStatusIndicator(props) {
     case "Succeeded":
       icon = <CheckCircleIcon style={iconStyle} />;
       text = <span style={textStyle}>Active</span>;
-      color = "#5b4";
+      color = theme.palette.success.main;
       break;
 
     case "Pending":
     case "":
       icon = <HourglassEmptyOutlinedIcon style={iconStyle} />;
       text = <span style={textStyle}>In Progress</span>;
-      color = "orange";
+      color = theme.palette.warning.main;
       break;
 
     default:
@@ -245,32 +248,33 @@ export function LoadbalancerStatusIndicator(props) {
 }
 
 export function BackupStatusIndicator(props) {
+  const theme = useTheme();
   let textStyle = { marginLeft: "5px" };
   let color = "";
   let text = props.status;
   switch (props.status) {
     case AppConstants.BackupStatus.New: 
-      color="blue"
+      color=theme.palette.info.main
       break;
     case AppConstants.BackupStatus.Completed:
-      color="green"
+      color=theme.palette.success.main
       break;
     case AppConstants.BackupStatus.PartiallyDone:
     case AppConstants.BackupStatus.InProgress:
-      color = "orange"
+      color = theme.palette.warning.main
       text = "InProgress"
       break;
     case AppConstants.BackupStatus.Failed:
     case AppConstants.BackupStatus.FailedValidation:
     case AppConstants.BackupStatus.PartiallyFailed:
-      color = "red"
+      color = theme.palette.error.main
       text = "Failed"
       break;
     case AppConstants.BackupStatus.Deleting:
       color = "sandybrown"
       break;
     default:
-      color = "black"
+      color = theme.palette.text.primary
       text = "Pending"
   }
   return (

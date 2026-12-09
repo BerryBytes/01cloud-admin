@@ -42,7 +42,7 @@ const useStyles = makeStyles((theme) => ({
     },
     svgicon: {
         fontSize: 14,
-        color: '#357dfd',
+        color: theme.palette.primary.main,
         marginRight: 5,
     },
 

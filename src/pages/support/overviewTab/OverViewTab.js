@@ -50,7 +50,7 @@ const useStyles = makeStyles((theme) => ({
     marginBottom: theme.spacing(2),
   },
   labelStyle: {
-    color: "black",
+    color: theme.palette.text.primary,
     fontWeight: "bolder",
     textAlign: "start",
     marginBottom: theme.spacing(2),
@@ -65,15 +65,15 @@ const useStyles = makeStyles((theme) => ({
   styleParagraph: {
     
     fontSize: "16px",
-    color: "black",
+    color: theme.palette.text.primary,
     fontWeight: "bolder",
   },
   styleGridText: {
-    color: "#0057fa",
+    color: theme.palette.primary.main,
     fontWeight: "bolder",
   },
   styleGridValue: {
-    color: "gray",
+    color: theme.palette.text.secondary,
     fontWeight: "bolder",
   },
   headerText: {
@@ -85,9 +85,9 @@ const useStyles = makeStyles((theme) => ({
   },
   styledGrid: {
     fontSize: "16px",
-    color: "black",
+    color: theme.palette.text.primary,
     fontWeight: "bolder",
-    backgroundColor: "gray",
+    backgroundColor: theme.palette.background.tableHead,
     margin: "0",
     padding: "0",
   },
@@ -97,9 +97,9 @@ const useStyles = makeStyles((theme) => ({
   },
   style1: {
     fontSize: "16px",
-    color: "black",
+    color: theme.palette.text.primary,
     fontWeight: "bolder",
-    backgroundColor: "#f4f4f4",
+    backgroundColor: theme.palette.background.tableHead,
     padding: "2%",
   },
   agentGrid: {
@@ -109,7 +109,7 @@ const useStyles = makeStyles((theme) => ({
     padding: "2%",
   },
   spanStyle: {
-    color: "#0057fa",
+    color: theme.palette.primary.main,
   },
   fixedPosition: {
     marginTop: theme.spacing(2),
@@ -117,7 +117,7 @@ const useStyles = makeStyles((theme) => ({
     zIndex: theme.zIndex.appBar,
     padding: "10px 0px 10px 10px",
     top: "65px",
-    background: "#f6f8fa",
+    background: theme.palette.background.default,
     marginBottom: theme.spacing(2),
     
   },
@@ -126,7 +126,7 @@ const useStyles = makeStyles((theme) => ({
     position: "sticky",
     
     top: "70px",
-    background: "#f6f8fa",
+    background: theme.palette.background.default,
     marginBottom: theme.spacing(2),
     marginLeft: theme.spacing(2),
   },

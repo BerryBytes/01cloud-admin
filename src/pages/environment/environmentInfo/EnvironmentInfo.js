@@ -326,7 +326,7 @@ export class EnvironmentInfo extends Component {
               <Grid item sm={12} xs={12} md={4}>
                 <ChartCard
                   title="Data Transfer"
-                  lineColor="blue"
+                  lineColor={this.props.theme?.palette?.primary.main ?? "#2979ff"}
                   data-test="data-transfer"
                   data={
                     data_transfer_usage && data_transfer_usage.length > 0
@@ -404,4 +404,4 @@ const mapDispatchtoProps = (dispatch) => {
 export default connect(
   mapStateToProps,
   mapDispatchtoProps
-)(withStyles(useStyles)(withTranslation()(EnvironmentInfo)));
+)(withStyles(useStyles, { withTheme: true })(withTranslation()(EnvironmentInfo)));

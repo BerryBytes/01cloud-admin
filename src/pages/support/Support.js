@@ -36,7 +36,7 @@ import ArrowDownwardIcon from "@material-ui/icons/ArrowDownward";
 
 import SupportCard from '../../components/SupportCard/SupportCard';
 import InputBase from '@material-ui/core/InputBase';
-import { withStyles } from '@material-ui/core/styles';
+import { withStyles, alpha, useTheme } from '@material-ui/core/styles';
 
 const BootstrapInput = withStyles((theme) => ({
   root: {
@@ -48,7 +48,7 @@ const BootstrapInput = withStyles((theme) => ({
     borderRadius: 4,
     position: 'relative',
     backgroundColor: theme.palette.background.paper,
-    border: '1px solid #ced4da',
+    border: `1px solid ${theme.palette.divider}`,
     fontSize: 16,
     padding: '10px 26px 10px 12px',
     transition: theme.transitions.create(['border-color', 'box-shadow']),
@@ -67,8 +67,8 @@ const BootstrapInput = withStyles((theme) => ({
     ].join(','),
     '&:focus': {
       borderRadius: 4,
-      borderColor: '#80bdff',
-      boxShadow: '0 0 0 0.2rem rgba(0,123,255,.25)',
+      borderColor: theme.palette.primary.main,
+      boxShadow: `0 0 0 0.2rem ${alpha(theme.palette.primary.main, 0.25)}`,
     },
   },
 }))(InputBase);
@@ -94,7 +94,7 @@ const useStyles = makeStyles((theme) => ({
     marginBottom: theme.spacing(2)
   },
   labelStyle: {
-    color: 'black',
+    color: theme.palette.text.primary,
     fontWeight: 'bolder',
     textAlign: 'start',
     marginBottom: theme.spacing(2)
@@ -107,15 +107,15 @@ const useStyles = makeStyles((theme) => ({
   styleParagraph: {
     
     fontSize: '16px',
-    color: 'black',
+    color: theme.palette.text.primary,
     fontWeight: 'bolder'
   },
   styleGridText: {
-    color: '#0057fa',
+    color: theme.palette.primary.main,
     fontWeight: 'bolder'
   },
   styleGridValue: {
-    color: 'gray',
+    color: theme.palette.text.secondary,
     fontWeight: 'bolder'
   },
   headerText: {
@@ -127,9 +127,9 @@ const useStyles = makeStyles((theme) => ({
   },
   styledGrid: {
     fontSize: '16px',
-    color: 'black',
+    color: theme.palette.text.primary,
     fontWeight: 'bolder',
-    backgroundColor: 'gray',
+    backgroundColor: theme.palette.background.neutral,
     margin: '0',
     padding: '0'
   },
@@ -139,9 +139,9 @@ const useStyles = makeStyles((theme) => ({
   },
   style1: {
     fontSize: '16px',
-    color: 'black',
+    color: theme.palette.text.primary,
     fontWeight: 'bolder',
-    backgroundColor: 'gray',
+    backgroundColor: theme.palette.background.neutral,
     padding: '2%'
   },
   agentGrid: {
@@ -151,7 +151,7 @@ const useStyles = makeStyles((theme) => ({
     padding: '2%'
   },
   spanStyle: {
-    color: '#0057fa'
+    color: theme.palette.primary.main
   },
   formControl: {
     margin: theme.spacing(1),
@@ -161,9 +161,9 @@ const useStyles = makeStyles((theme) => ({
     maxWidth: 200
   },
   titleStyle: {
-    color: 'blue',
+    color: theme.palette.primary.main,
     '&:hover': {
-      color: 'darkblue',
+      color: theme.palette.primary.dark,
       cursor: 'pointer'
    }
   },
@@ -172,10 +172,10 @@ const useStyles = makeStyles((theme) => ({
     border: "none",
     textDecoration: "underline",
     cursor: "pointer",
-    color: 'blue',
+    color: theme.palette.primary.main,
     padding: "3px 10px 3px 3px",
     '&:hover': {
-      color: 'blue',
+      color: theme.palette.primary.main,
    }
   },
   gridWidthStyle: {
@@ -185,6 +185,7 @@ const useStyles = makeStyles((theme) => ({
 
 export function Support(props) {
     const classes = useStyles();
+    const theme = useTheme();
 
     const [category , setCategory] = useState('category');
     const [status , setStatus] = useState('status');
@@ -311,13 +312,13 @@ export function Support(props) {
       let arrow;
       switch (p) {
         case "High":
-          arrow = <ArrowUpwardIcon style={{ color: "red" }} />;
+          arrow = <ArrowUpwardIcon style={{ color: theme.palette.error.main }} />;
           break;
         case "Medium":
           arrow = <ArrowUpwardIcon color="primary" />;
           break;
         case "Low":
-          arrow = <ArrowDownwardIcon style={{ color: "green" }} />;
+          arrow = <ArrowDownwardIcon style={{ color: theme.palette.success.main }} />;
           break;
         default:
           arrow = <ArrowUpwardIcon color="primary" />;

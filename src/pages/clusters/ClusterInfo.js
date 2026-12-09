@@ -23,7 +23,7 @@ import NodeGroup from "./NodeGroup"
 import KeyValueRow from '../../components/keyvaluerow/KeyValueRow';
 import ClusterMonitor from './ClusterMonitor';
 
-const useStyles = () => ({
+const useStyles = (theme) => ({
     jobHeader: {
         display: "flex",
     },
@@ -32,7 +32,7 @@ const useStyles = () => ({
     },
     svgicon: {
         fontSize: 14,
-        color: "#357dfd",
+        color: theme.palette.primary.main,
         marginRight: 5,
     },
     jobStatus: {

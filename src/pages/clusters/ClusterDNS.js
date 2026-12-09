@@ -24,6 +24,7 @@ import EditIcon from "@material-ui/icons/Edit";
 import { getDateInStandardFormat } from "../../helpers/utils";
 import AddDNSPopup from "../../components/adddnspopup/AddDNSPopup";
 import { makeStyles } from "@material-ui/styles";
+import { useTheme } from "@material-ui/core/styles";
 import CheckCircleSharpIcon from "@material-ui/icons/CheckCircleSharp";
 import KeyValueRow from "../../components/keyvaluerow/KeyValueRow";
 
@@ -58,6 +59,7 @@ const ClusterDNS = (props) => {
 	const [expanded, setExpanded] = useState(false);
 
 	const classes = useStyles();
+	const theme = useTheme();
 
 	useEffect(() => {
 		props.getDnsList();
@@ -135,7 +137,7 @@ const ClusterDNS = (props) => {
 								<IconButton disabled style={{opacity: props?.dnsId > 0 ? "1" : "0" }}>
 									<CheckCircleSharpIcon
 									fontSize="12"
-									style={{ color: "green" }}
+									style={{ color: theme.palette.success.main }}
 									/>
 								</IconButton>	
 							

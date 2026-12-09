@@ -2,6 +2,7 @@ import React from 'react';
 import { 
     Typography} from "@material-ui/core";
 import { connect } from 'react-redux';
+import { withTheme } from '@material-ui/core/styles';
 import BackdropLoader from "../../../components/loader/BackdropLoader";
 import { getOrganizationList, getOrganizationById } from '../redux/actions';
 import IconButton from "@material-ui/core/IconButton";
@@ -64,6 +65,7 @@ export class OrganizationsList extends React.Component {
     }
 
     getOrganizationsList = (organizationList) => {
+        const primaryColor = this.props.theme?.palette?.primary.main ?? '#2979ff';
         return organizationList?.map((organization) => {
           const organizationLink = (
             <Link
@@ -94,7 +96,7 @@ export class OrganizationsList extends React.Component {
                     />
                   ) : (
                     <DashboardIcon
-                      style={{ color: "#0057fa", width: 30, height: 30 }}
+                      style={{ color: primaryColor, width: 30, height: 30 }}
                     />
                   )}
                 
@@ -208,4 +210,4 @@ const mapDispatchToProps = (dispatch) => {
 	};
 };
 
-export default connect(mapStateToProps,mapDispatchToProps)(OrganizationsList);
+export default connect(mapStateToProps,mapDispatchToProps)(withTheme(OrganizationsList));

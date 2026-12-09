@@ -9,7 +9,7 @@ import {
   TableBody,
   TableCell,
   Tooltip } from "@material-ui/core";
-import { makeStyles } from '@material-ui/core/styles';
+import { makeStyles, useTheme } from '@material-ui/core/styles';
 import { getDateInStandardFormat } from '../../../helpers/utils';
 import { connect } from 'react-redux';
 import {
@@ -37,7 +37,7 @@ const useStyles = makeStyles((theme) => ({
     marginBottom: theme.spacing(2)
   },
   labelStyle: {
-    color: 'black',
+    color: theme.palette.text.primary,
     fontWeight: 'bolder',
     textAlign: 'start',
     marginBottom: theme.spacing(2)
@@ -50,15 +50,15 @@ const useStyles = makeStyles((theme) => ({
   styleParagraph: {
     
     fontSize: '16px',
-    color: 'black',
+    color: theme.palette.text.primary,
     fontWeight: 'bolder'
   },
   styleGridText: {
-    color: '#0057fa',
+    color: theme.palette.primary.main,
     fontWeight: 'bolder'
   },
   styleGridValue: {
-    color: 'gray',
+    color: theme.palette.text.secondary,
     fontWeight: 'bolder'
   },
   headerText: {
@@ -70,9 +70,9 @@ const useStyles = makeStyles((theme) => ({
   },
   styledGrid: {
     fontSize: '16px',
-    color: 'black',
+    color: theme.palette.text.primary,
     fontWeight: 'bolder',
-    backgroundColor: 'gray',
+    backgroundColor: theme.palette.background.neutral,
     margin: '0',
     padding: '0'
   },
@@ -82,9 +82,9 @@ const useStyles = makeStyles((theme) => ({
   },
   style1: {
     fontSize: '16px',
-    color: 'black',
+    color: theme.palette.text.primary,
     fontWeight: 'bolder',
-    backgroundColor: 'gray',
+    backgroundColor: theme.palette.background.neutral,
     padding: '2%'
   },
   agentGrid: {
@@ -94,16 +94,16 @@ const useStyles = makeStyles((theme) => ({
     padding: '2%'
   },
   spanStyle: {
-    color: '#0057fa'
+    color: theme.palette.primary.main
   },
   formControl: {
     margin: theme.spacing(1),
     minWidth: 120,
   },
   titleStyle: {
-    color: 'blue',
+    color: theme.palette.primary.main,
     '&:hover': {
-      color: 'darkblue',
+      color: theme.palette.primary.dark,
       cursor: 'pointer'
    }
   },
@@ -112,16 +112,17 @@ const useStyles = makeStyles((theme) => ({
     border: "none",
     textDecoration: "underline",
     cursor: "pointer",
-    color: 'blue',
+    color: theme.palette.primary.main,
     padding: "3px 10px 3px 3px",
     '&:hover': {
-      color: 'blue',
+      color: theme.palette.primary.main,
    }
   }
 }));
 
 export function OtherTicketTab(props) {
     const classes = useStyles();
+    const theme = useTheme();
 
   const getTicketListOfAUser = () => {
     props.getTicketList(
@@ -160,13 +161,13 @@ export function OtherTicketTab(props) {
         let arrow;
         switch (p) {
           case "High":
-            arrow = <ArrowUpwardIcon style={{ color: "red" }} />;
+            arrow = <ArrowUpwardIcon style={{ color: theme.palette.error.main }} />;
             break;
           case "Medium":
             arrow = <ArrowUpwardIcon color="primary" />;
             break;
           case "Low":
-            arrow = <ArrowDownwardIcon style={{ color: "green" }} />;
+            arrow = <ArrowDownwardIcon style={{ color: theme.palette.success.main }} />;
             break;
           default:
             arrow = <ArrowUpwardIcon color="primary" />;

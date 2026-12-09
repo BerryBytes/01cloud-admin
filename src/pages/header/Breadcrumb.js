@@ -9,11 +9,11 @@ import "./header.css";
 import HomeIcon from "@material-ui/icons/Home";
 import paths from "../../constants/paths";
 
-const useStyles = () => ({
+const useStyles = (theme) => ({
   breadcrumb: {},
   breadcrumbLink: {
     fontSize: 13,
-    color: "#43425D",
+    color: theme.palette.text.secondary,
   },
 });
 
