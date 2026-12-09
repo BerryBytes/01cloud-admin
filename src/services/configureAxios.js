@@ -4,19 +4,10 @@ import { RESTAPI_ENDPOINT } from "../constants/general";
 import { logoutSuccess } from "../pages/login/redux/actions";
 import createStore from "../redux/createStore";
 import toast from "../components/toast/Toast";
-import axiosRetry from "axios-retry";
+import attachRetry from "./retryRequest";
 
-axiosRetry(axios, {
-  retryDelay: (retryCount) => {
-    return retryCount * 1000;
-  },
-  retryCondition: (error) => {
-    return (
-      axiosRetry.isNetworkOrIdempotentRequestError(error) ||
-      error.code === "ECONNABORTED"
-    );
-  },
-});
+// Register before the other response interceptors, as axios-retry did.
+attachRetry(axios);
 
 export default () => {
   // define baseURL
@@ -28,7 +19,12 @@ axios.interceptors.request.use(
   function (config) {
    
     if (window?.config?.REACT_APP_AUTH0_MODE?.toLowerCase() !== "legacy") {
-      config.headers["X-CUSTOM-AUTH"] = window.localStorage.getItem("X-Custom-Auth");
+      // axios 1.x omits null headers (axios 0.19 sent the string "null"), so
+      // only send the header when a token is stored.
+      const customAuth = window.localStorage.getItem("X-Custom-Auth");
+      if (customAuth) {
+        config.headers.set("X-CUSTOM-AUTH", customAuth);
+      }
     }
     return config;
   },

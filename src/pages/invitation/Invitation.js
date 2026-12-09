@@ -251,7 +251,7 @@ export class Invitation extends Component {
                     <StyledTableCell data-test="email">
                       {invitation.email}
                     </StyledTableCell>
-                    <StyledTableCell data-test="email">
+                    <StyledTableCell data-test="created-at">
                     {getDateInStandardFormat(invitation.createdat)} 
                     </StyledTableCell>
                     <StyledTableCell data-test="company">

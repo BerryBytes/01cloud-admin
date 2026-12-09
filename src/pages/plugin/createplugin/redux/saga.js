@@ -31,7 +31,6 @@ const createPluginCall = async (sessionToken, payload) => {
 const uploadPluginIconCall = async (sessionToken, payload) => {
   const config = {
     headers: {
-      "Content-Type": "multipart/form-data",
       Authorization: "basic " + sessionToken,
     },
   };

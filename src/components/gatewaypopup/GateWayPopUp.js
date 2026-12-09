@@ -11,7 +11,7 @@ import { Autocomplete } from "@material-ui/lab";
 import { useFormik } from "formik"
 import { validateInputField } from '../../helpers/utils';
 
-var countryData = require("../../constants/country-states.json");
+import countryData from "../../constants/country-states.json";
 
 const countriesList = countryData.map((country) => {
     return {

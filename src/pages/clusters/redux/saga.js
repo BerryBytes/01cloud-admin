@@ -146,7 +146,6 @@ function* updateClusterRepo(payload) {
     const sessionToken = yield select(sessionTokenSelector)
     const config = {
       headers : {
-        'Content-Type': 'multipart/form-data',
         'Authorization': 'basic ' + sessionToken
       }
     }
@@ -177,7 +176,6 @@ function* updateClusterRepo(payload) {
       {
         const config = {
           headers : {
-            'Content-Type': 'multipart/form-data',
             'Authorization': 'basic ' + sessionToken
           }
         }
@@ -219,7 +217,6 @@ function* updateClusterRepo(payload) {
       {
         const config = {
           headers : {
-            'Content-Type': 'multipart/form-data',
             'Authorization': 'basic ' + sessionToken
           }
         }
@@ -481,7 +478,6 @@ function* importCluster(payload) {
     {
       const config = {
         headers : {
-          'Content-Type': 'multipart/form-data',
           'Authorization': 'basic ' + sessionToken
         }
       }
@@ -616,7 +612,6 @@ function* setupClusterDNS(payload) {
     const sessionToken = yield select(sessionTokenSelector);
     const config = {
       headers : {
-        'Content-Type': 'multipart/form-data',
         'Authorization': 'basic ' + sessionToken
       }
     }
@@ -673,7 +668,6 @@ function* createClusterStorage(payload) {
     {
       const config = {
         headers : {
-          'Content-Type': 'multipart/form-data',
           'Authorization': 'basic ' + sessionToken
         }
       }
