@@ -76,6 +76,9 @@
   },
   "overrides": {
     "cheerio": "1.0.0-rc.12",
+    "domutils": "^4.1.2",
+    "linkify-it": "^5.0.2",
+    "ws": "^8.23.4",
     "prismjs": "^1.30.0",
     "react-clear-cache": {
       "uuid": "^11.1.1"

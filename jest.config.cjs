@@ -19,7 +19,8 @@ module.exports = {
     '^(?!.*\\.(js|jsx|mjs|cjs|ts|tsx|css|json)$)': '<rootDir>/config/jest/fileTransform.cjs',
   },
   transformIgnorePatterns: [
-    '[/\\\\]node_modules[/\\\\].+\\.(js|jsx|mjs|cjs|ts|tsx)$',
+    // These packages ship only as ES modules, so Babel must convert them for Jest.
+    '/node_modules/(?!(domutils|domhandler|domelementtype|dom-serializer|entities|linkify-it|uc\\.micro)/)',
     '^.+\\.module\\.(css|sass|scss)$',
   ],
   moduleNameMapper: {
