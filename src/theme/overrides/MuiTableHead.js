@@ -1,7 +1,5 @@
-import { colors } from '@material-ui/core';
-
-export default {
+export default (palette) => ({
   root: {
-    backgroundColor: colors.grey[50]
-  }
-};
+    backgroundColor: palette.background.tableHead,
+  },
+});

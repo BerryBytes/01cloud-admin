@@ -5,10 +5,10 @@
     font-size: 1rem;
     font-weight: 400;
     line-height: 1.5;
-    color: #495057;
-    background-color: #fff;
+    color: var(--app-text);
+    background-color: var(--app-paper);
     background-clip: padding-box;
-    border: 1px solid #ced4da;
+    border: 1px solid var(--app-divider);
     border-radius: .25rem;
     padding : .05rem 0.5rem;
     transition: border-color .15s ease-in-out,box-shadow .15s ease-in-out;
@@ -20,7 +20,7 @@
     font-size: 16px;
     letter-spacing: -0.05px;
     line-height: 21px; 
-    color: #43425d; 
+    color: var(--app-text); 
     font-weight: 400;
     font-family: "Roboto", "Helvetica", "Arial", sans-serif;
 }

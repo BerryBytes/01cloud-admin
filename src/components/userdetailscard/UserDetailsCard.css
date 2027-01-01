@@ -8,13 +8,13 @@
 }
 
 .userRole{
-    background-color: #0057fa!important;
-    color: white!important;
+    background-color: var(--app-primary)!important;
+    color: var(--app-primary-contrast)!important;
     float: right;
 }
 
 .userName{
-	color: #555555;
+	color: var(--app-text-secondary);
 	font-weight: 600;
 	margin:4px;
 	white-space: nowrap;
@@ -24,7 +24,7 @@
 }
 
 .userEmail{
-	color: grey;
+	color: var(--app-text-secondary);
 	margin:4px;
 	font-size: 12px;
 	white-space: nowrap;

@@ -20,7 +20,6 @@ function *uploadApiCall(fileData){
   const sessionToken = yield select(sessionTokenSelector)
     const config = {
       headers : {
-        'Content-Type': 'multipart/form-data',
         'Authorization': 'basic ' + sessionToken
       }
     }

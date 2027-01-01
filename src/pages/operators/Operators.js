@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { withStyles } from "@material-ui/core/styles";
+import { withStyles, useTheme } from "@material-ui/core/styles";
 import {
   Typography,
   TextField,
@@ -37,11 +37,11 @@ import EditIcon from "@material-ui/icons/Edit";
 export const StyledTableCell = withStyles(theme => ({
   head: {
     backgroundColor: theme.palette.background.default,
-    color: "grey",
+    color: theme.palette.text.secondary,
     fontWeight: 500,
   },
   body: {
-    color: "#555",
+    color: theme.palette.text.secondary,
     fontSize: 14,
   },
 }))(TableCell);
@@ -52,6 +52,7 @@ export const StyledTableRow = withStyles(() => ({
 
 const Operators = props => {
   const { operators, operatorDetails } = props;
+  const theme = useTheme();
 
   const [mode, setMode] = useState(0); // 0 - list, 1 - edit
   const [selectedOperator, setSelectedOperator] = useState(null);
@@ -254,7 +255,7 @@ const Operators = props => {
           <div className="m-b-20">
             <ButtonBase
               onClick={cancelOperatorEdit}
-              style={{ color: "#357dfd" }}
+              style={{ color: theme.palette.primary.main }}
               data-test="button-base"
             >
               <ArrowBackIcon fontSize="small" />

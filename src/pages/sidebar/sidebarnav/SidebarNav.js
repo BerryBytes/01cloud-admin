@@ -18,7 +18,9 @@ import PowerIcon from "@material-ui/icons/Power";
 import AssignmentIndIcon from '@material-ui/icons/AssignmentInd';
 
 import "./sidebarnav.css";
-import { withStyles } from "@material-ui/core/styles";
+import { withStyles, alpha } from "@material-ui/core/styles";
+import Tooltip from "@material-ui/core/Tooltip";
+import Typography from "@material-ui/core/Typography";
 import paths from "../../../constants/paths";
 import ConfirmationNumberIcon from '@material-ui/icons/ConfirmationNumber';
 import DnsIcon from '@material-ui/icons/Dns';
@@ -50,58 +52,113 @@ const useStyles = (theme) => ({
   root: {
     width: "100%",
   },
+  sectionTitle: {
+    display: "block",
+    padding: theme.spacing(2, 3, 1),
+    color: theme.palette.text.disabled,
+  },
+  sectionDivider: {
+    margin: theme.spacing(1.5, 2),
+    borderTop: `1px dashed ${theme.palette.divider}`,
+  },
   item: {
-    color: "#0057fa",
     display: "flex",
-    paddingTop: 10,
-    paddingBottom: 10,
+    minHeight: 44,
+    margin: theme.spacing(0.25, 1.5),
+    padding: theme.spacing(0.75, 1.5),
+    width: "auto",
+    borderRadius: 8,
+    color: theme.palette.text.secondary,
+    "&:hover": {
+      backgroundColor: theme.palette.background.hover,
+    },
+  },
+  itemActive: {
+    color: theme.palette.primary.main,
+    backgroundColor: alpha(theme.palette.primary.main, 0.08),
+    "&:hover": {
+      backgroundColor: alpha(theme.palette.primary.main, 0.16),
+    },
+    "& $itemText": {
+      fontWeight: 600,
+    },
+  },
+  itemParentOpen: {
+    color: theme.palette.text.primary,
+  },
+  itemCollapsed: {
+    justifyContent: "center",
+    margin: theme.spacing(0.25, 1),
+    padding: theme.spacing(1),
   },
   icon: {
     width: 24,
     height: 24,
     display: "flex",
     alignItems: "center",
-    color: "white",
-    minWidth: 32,
+    color: "inherit",
+    minWidth: 36,
+  },
+  iconCollapsed: {
+    minWidth: 0,
+  },
+  itemText: {
+    display: "block",
+    marginTop: 2,
+    fontSize: 14,
+    fontWeight: 500,
+    color: "inherit",
+    whiteSpace: "nowrap",
   },
   link: {
     textDecoration: "none",
-    textAlign: "center",
-  },
-  addproj: {
-    color: "white",
+    textAlign: "left",
+    color: "inherit",
   },
   Paper: {
-    backgroundColor: "#0057fa",
-    color: "white",
-    marginTop: 5,
-    marginBottom: 5,
+    backgroundColor: "transparent",
+    color: "inherit",
     borderRadius: 0,
-    
   },
   ActivePaper: {
-    backgroundColor: "#004ddf",
-    color: "white",
-    marginTop: 5,
-    marginBottom: 5,
+    backgroundColor: "transparent",
+    color: "inherit",
     borderRadius: 0,
-    
   },
-  divider: {
-    
-    marginBottom: 40,
+  subList: {
+    position: "relative",
+    "&::before": {
+      content: '""',
+      position: "absolute",
+      top: 0,
+      bottom: 8,
+      left: theme.spacing(4),
+      borderLeft: `1px solid ${theme.palette.divider}`,
+    },
   },
-  projects: {
-    marginBottom: "1.5rem",
-    marginLeft: 16,
+  subListCollapsed: {
+    "&::before": {
+      display: "none",
+    },
   },
   subItem: {
-    paddingLeft: theme.spacing(4),
+    paddingLeft: theme.spacing(3.5),
+    minHeight: 38,
   },
   iconColor: {
-    color: "#fff"
-  }
+    color: "inherit",
+    fontSize: 18,
+  },
 });
+
+// Section headings shown above the first item of each group. The menu order
+// and items themselves are unchanged.
+export const NAV_SECTIONS = {
+  Dashboard: "Overview",
+  User: "Management",
+  Resources: "Operations",
+  Billing: "Administration",
+};
 
 export class SidebarNav extends Component {
   constructor(props) {
@@ -319,87 +376,120 @@ export class SidebarNav extends Component {
     
   }
 
-  render() {
+  renderLabel(text, collapsed, dataTest) {
     const { classes } = this.props;
+    if (collapsed) {
+      return null;
+    }
+    return (
+      <ListItemText disableTypography className="linkText">
+        <span className={classes.itemText} data-test={dataTest}>
+          {text}
+        </span>
+      </ListItemText>
+    );
+  }
+
+  withTooltip(text, collapsed, node) {
+    if (!collapsed) {
+      return node;
+    }
+    return (
+      <Tooltip title={text} placement="right">
+        {node}
+      </Tooltip>
+    );
+  }
+
+  render() {
+    const { classes, collapsed = false } = this.props;
     const { navLinks } = this.state;
     if (navLinks.length > 0) {
       return (
         <div className={classes.root} data-test="sidebarnav-main-container">
           {navLinks.map((nav, id) => {
+            const section = NAV_SECTIONS[nav.navText];
+            const isParent = !nav.toLink;
+            const hasActiveChild = isParent && nav?.subNavs?.some((subNav) => subNav.active);
+            const itemClass = [
+              classes.item,
+              nav.active || hasActiveChild ? classes.itemActive : "",
+              isParent && nav.expanded && !hasActiveChild ? classes.itemParentOpen : "",
+              collapsed ? classes.itemCollapsed : "",
+            ].join(" ");
             return (
-              <Paper
-                elevation={0}
-                className={nav.active ? classes.ActivePaper : classes.Paper}
-                key={id}
-                data-test="sidebarnav-item"
-              >
-                <Link
-                  to={nav.toLink ?? "#"}
-                  className={classes.link}
-                  onClick={nav.toLink ? (e) => this.handleActiveNav(e, nav.navText) : () => this.handleToggle(nav.navText)}
-                  data-test="sidebarnav-item-link"
+              <React.Fragment key={id}>
+                {section && (collapsed
+                  ? id > 0 && <div className={classes.sectionDivider} />
+                  : (
+                    <Typography variant="overline" className={classes.sectionTitle} data-test="sidebarnav-section">
+                      {section}
+                    </Typography>
+                  ))}
+                <Paper
+                  elevation={0}
+                  className={nav.active ? classes.ActivePaper : classes.Paper}
+                  data-test="sidebarnav-item"
                 >
-                  <ListItem button className={classes.item}>
-                    <ListItemIcon className={classes.icon}>
-                      {nav.icon}
-                    </ListItemIcon>
-                    <ListItemText className="linkText">
-                      <span
-                        style={{
-                          display: "block",
-                          color: "white",
-                          marginTop: "2px",
-                        }}
-                        data-test="sidebarnav-item-link-text"
-                      >
-                        {nav.navText}
-                      </span>
-                    </ListItemText>
-                    {!nav.toLink ? (nav.expanded ? <ExpandLess className={classes.iconColor} /> : <ExpandMore className={classes.iconColor} />) : <></>}
-                  </ListItem>
-                </Link>
-                <Collapse in={nav?.expanded} timeout="auto" unmountOnExit data-test="sidebarnav-item-expanse">
-                  {
-                    nav?.subNavs?.length > 0 && nav?.subNavs.map((subNav, i) => (
-                      <Paper
-                        elevation={0}
-                        className={subNav.active ? classes.ActivePaper : classes.Paper}
-                        key={i}
-                        data-test="sidebar-nav-sub-item"
-                      >
-                        <Link
-                          to={subNav.toLink ?? "#"}
-                          className={classes.link}
-                          onClick={(e) => this.handleActiveNav(e, subNav.navText)}
-                          data-test="sidebar-nav-sub-item-link"
-                        >
-                          <ListItem button className={`${classes.item} ${classes.subItem}`}>
-                            <ListItemIcon className={classes.icon}>
-                              {subNav.icon}
-                            </ListItemIcon>
-                            <ListItemText className="linkText">
-                              <span
-                                style={{
-                                  display: "block",
-                                  color: "white",
-                                  marginTop: "2px",
-                                }}
-                                data-test="sidebar-nav-sub-item-linkText"
-                              >
-                                {subNav.navText} 
-                              </span>
-                            </ListItemText>
-                          </ListItem>
-                        </Link>
-                      </Paper>
-                    ))
-                  }
-                </Collapse>
-              </Paper>
+                  <Link
+                    to={nav.toLink ?? "#"}
+                    className={classes.link}
+                    onClick={nav.toLink ? (e) => this.handleActiveNav(e, nav.navText) : () => this.handleToggle(nav.navText)}
+                    data-test="sidebarnav-item-link"
+                    aria-current={nav.active ? "page" : undefined}
+                  >
+                    {this.withTooltip(nav.navText, collapsed, (
+                      <ListItem button className={itemClass}>
+                        <ListItemIcon className={`${classes.icon} ${collapsed ? classes.iconCollapsed : ""}`}>
+                          {nav.icon}
+                        </ListItemIcon>
+                        {this.renderLabel(nav.navText, collapsed, "sidebarnav-item-link-text")}
+                        {isParent && !collapsed ? (nav.expanded ? <ExpandLess className={classes.iconColor} /> : <ExpandMore className={classes.iconColor} />) : <></>}
+                      </ListItem>
+                    ))}
+                  </Link>
+                  <Collapse in={nav?.expanded} timeout="auto" unmountOnExit data-test="sidebarnav-item-expanse">
+                    <div className={`${classes.subList} ${collapsed ? classes.subListCollapsed : ""}`}>
+                      {
+                        nav?.subNavs?.length > 0 && nav?.subNavs.map((subNav, i) => (
+                          <Paper
+                            elevation={0}
+                            className={subNav.active ? classes.ActivePaper : classes.Paper}
+                            key={i}
+                            data-test="sidebar-nav-sub-item"
+                          >
+                            <Link
+                              to={subNav.toLink ?? "#"}
+                              className={classes.link}
+                              onClick={(e) => this.handleActiveNav(e, subNav.navText)}
+                              data-test="sidebar-nav-sub-item-link"
+                              aria-current={subNav.active ? "page" : undefined}
+                            >
+                              {this.withTooltip(subNav.navText, collapsed, (
+                                <ListItem
+                                  button
+                                  className={[
+                                    classes.item,
+                                    collapsed ? classes.itemCollapsed : classes.subItem,
+                                    subNav.active ? classes.itemActive : "",
+                                  ].join(" ")}
+                                >
+                                  <ListItemIcon className={`${classes.icon} ${collapsed ? classes.iconCollapsed : ""}`}>
+                                    {subNav.icon}
+                                  </ListItemIcon>
+                                  {this.renderLabel(subNav.navText, collapsed, "sidebar-nav-sub-item-linkText")}
+                                </ListItem>
+                              ))}
+                            </Link>
+                          </Paper>
+                        ))
+                      }
+                    </div>
+                  </Collapse>
+                </Paper>
+              </React.Fragment>
             );
           })}
-
-          <br />
         </div>
       );
     }

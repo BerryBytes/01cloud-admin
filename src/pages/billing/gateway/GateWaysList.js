@@ -33,9 +33,9 @@ const useStyles = makeStyles((theme) => ({
         maxHeight:300
       }, 
       titleStyle: {
-        color: 'blue',
+        color: theme.palette.primary.main,
         '&:hover': {
-          color: 'darkblue',
+          color: theme.palette.primary.dark,
           cursor: 'pointer'
        }
       },

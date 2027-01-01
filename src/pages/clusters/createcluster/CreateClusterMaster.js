@@ -14,6 +14,7 @@ import { sessionTokenSelector } from '../../login/redux/selectors';
 import ArrowBackIcon from "@material-ui/icons/ArrowBack";
 import { Prompt } from 'react-router-dom';
 import {withTranslation} from 'react-i18next';
+import { withTheme } from '@material-ui/core/styles';
 
 class CreateClusterMaster extends Component {
     constructor(props){
@@ -173,6 +174,8 @@ class CreateClusterMaster extends Component {
     render () {
         const steps = this.getSteps();
         const { t } = this.props;
+        const primaryColor = this.props.theme?.palette?.primary.main ?? '#2979ff';
+        const pageBackground = this.props.theme?.palette?.background.default ?? '#F4F6F8';
         return (
             <div>
                 <Prompt
@@ -183,7 +186,7 @@ class CreateClusterMaster extends Component {
                 />
             <ButtonBase
                 onClick={this.tabChanger}
-                style={{ color: "#357dfd", marginBottom: 20 }}
+                style={{ color: primaryColor, marginBottom: 20 }}
                 data-test="backButton"
             >
                 <ArrowBackIcon fontSize="small" />{" "}
@@ -191,7 +194,7 @@ class CreateClusterMaster extends Component {
             </ButtonBase>
 
                 <Typography variant="h4" color="primary" align="center"> { this.state.isEditMode ? t('Cluster.CreateClusterMaster.editYourCluster') : t('Cluster.CreateClusterMaster.createYourCluster') }  </Typography>
-                <Stepper style={{background:'#f6f8fa' , paddingLeft : '0px'}} activeStep={this.state.activeStep} alternativeLabel>
+                <Stepper style={{background:pageBackground , paddingLeft : '0px'}} activeStep={this.state.activeStep} alternativeLabel>
                     {steps.map((item, index) => (
                         <Step key={item.label} disabled={ item.isDisabled || this.state.activeStep <= index } >
                             
@@ -253,4 +256,4 @@ const mapDispatchtoProps = dispatch => {
 export default connect(
   mapStateToProps,
   mapDispatchtoProps
-)(withTranslation()(CreateClusterMaster))
+)(withTranslation()(withTheme(CreateClusterMaster)))

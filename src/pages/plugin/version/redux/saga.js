@@ -23,7 +23,6 @@ import endpoints from "../../../../constants/endpoints";
 const createPluginVersionCall = async (sessionToken, payload) => {
   const config = {
     headers: {
-      "Content-Type": "multipart/form-data",
       Authorization: "basic " + sessionToken,
     },
   };
@@ -33,7 +32,6 @@ const createPluginVersionCall = async (sessionToken, payload) => {
 const editVersionCall = async (sessionToken, payload, id) => {
   const config = {
     headers: {
-      "Content-Type": "multipart/form-data",
       Authorization: "basic " + sessionToken,
     },
   };

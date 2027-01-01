@@ -1,32 +1,32 @@
 import React from 'react';
 import { Card, CardContent, IconButton, Typography, Grid } from '@material-ui/core';
 import SettingsIcon from '@material-ui/icons/Settings';
-import { makeStyles, withStyles } from '@material-ui/styles';
+import { makeStyles, withStyles } from '@material-ui/core/styles';
 import InputBase from '@material-ui/core/InputBase';
 import Select from '@material-ui/core/Select';
 import FormControl from '@material-ui/core/FormControl';
 import MenuItem from '@material-ui/core/MenuItem';
 
-const BootstrapInput = withStyles(() => ({
+const BootstrapInput = withStyles((theme) => ({
     input: {
       borderRadius: 4,
       position: 'relative',
       
-      border: '1px solid #ced4da',
+      border: `1px solid ${theme.palette.divider}`,
       fontSize: 14,
       padding: '10px 20px 10px 12px',
     },
   }))(InputBase);
 
-  const BootstrapInput2 = withStyles(() => ({
+  const BootstrapInput2 = withStyles((theme) => ({
     input: {
       borderRadius: 6,
       position: 'relative',
-      backgroundColor : 'blue',
-      border: '1px solid #ced4da',
+      backgroundColor : theme.palette.primary.main,
+      border: `1px solid ${theme.palette.divider}`,
       fontSize: 14,
       padding: '10px 20px 10px 12px',
-      color: 'white'
+      color: theme.palette.primary.contrastText
     },
   }))(InputBase);
 

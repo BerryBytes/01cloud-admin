@@ -2,35 +2,35 @@ import React from 'react';
 import { makeStyles } from '@material-ui/core/styles';
 import Button from '@material-ui/core/Button';
 
-const useStyles = makeStyles({
+const useStyles = makeStyles((theme) => ({
   primaryButton: {
-    background:'#0057fa',
+    background:theme.palette.primary.main,
     border: 0,
     borderRadius: 3,
-    color: 'white',
+    color: theme.palette.primary.contrastText,
     height: 38,
     minWidth : '180px',
     maxWidth: '100%',
     '&:hover': {
-      background: '#0057fa',
+      background: theme.palette.primary.main,
       opacity:0.9
     }
   },
   dangerButton: {
-    background:'#ff6565',
+    background:theme.palette.error.main,
     border: 0,
     minWidth : '180px',
     maxWidth: '100%',
     borderRadius: 3,
-    color: 'white',
+    color: theme.palette.error.contrastText,
     height: 38,
     width : '6rem',
     '&:hover': {
-      background: "#ff6565",
+      background: theme.palette.error.main,
       opacity:0.9
     }
   },
-});
+}));
 
 export function CustomButton({ label, type = 'primary', customClass = "", ...rest }) {
   const classes = useStyles();

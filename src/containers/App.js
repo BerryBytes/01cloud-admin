@@ -1,6 +1,6 @@
 import React from "react";
-import { ThemeProvider } from "@material-ui/core/styles";
-import theme from "../theme";
+import { ThemeModeProvider } from "../theme/ThemeModeProvider";
+import { SidebarProvider } from "./layout/SidebarContext";
 import MainRouter from "./MainRouter";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -29,8 +29,10 @@ function App() {
           </div>
         )}
       </ClearCache>
-      <ThemeProvider theme={theme}>
-        <MainRouter />
+      <ThemeModeProvider>
+        <SidebarProvider>
+          <MainRouter />
+        </SidebarProvider>
         <ToastContainer
           position="top-center"
           autoClose={4000}
@@ -42,7 +44,7 @@ function App() {
           draggable
           pauseOnHover
         />
-      </ThemeProvider>
+      </ThemeModeProvider>
     </div>
   );
 }

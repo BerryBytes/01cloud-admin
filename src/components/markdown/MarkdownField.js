@@ -5,14 +5,14 @@ import { makeStyles } from "@material-ui/core/styles";
 
 const useStyles = makeStyles((theme) => ({
   labelStyle: {
-    color: "black",
+    color: theme.palette.text.primary,
     fontWeight: "bolder",
     textAlign: "start",
     marginBottom: theme.spacing(1),
   },
   mdEditorStyle: {
     wordBreak: "break-word",
-    color: 'black',
+    color: theme.palette.text.primary,
     padding: "5px 10px",
   }
 }));

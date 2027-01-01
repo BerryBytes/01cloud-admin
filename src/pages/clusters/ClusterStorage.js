@@ -13,6 +13,7 @@ import {
 import EditIcon from "@material-ui/icons/Edit";
 import ExpandMoreIcon from "@material-ui/icons/ExpandMore";
 import { makeStyles } from "@material-ui/styles";
+import { useTheme } from "@material-ui/core/styles";
 import clsx from "clsx";
 import React, { useEffect, useState } from "react";
 import { connect } from "react-redux";
@@ -51,6 +52,7 @@ export const ClusterStorage = (props) => {
   const [t] = useTranslation()
 
   const classes = useStyles();
+  const theme = useTheme();
 
   const handleEditIconClick = () => {
     setEditStorage(!editStorage);
@@ -89,7 +91,7 @@ export const ClusterStorage = (props) => {
                 <IconButton data-test="checked-icon" style={{opacity: clusterDetails?.cluster?.cloud_storage ? "1" : "0" }} disabled>
                   <CheckCircleSharpIcon
                     fontSize="12"
-                    style={{ color: "green" }}
+                    style={{ color: theme.palette.success.main }}
                   />
                 </IconButton>
               

@@ -16,6 +16,7 @@ import clsx from "clsx";
 import { connect } from "react-redux";
 import ExpandMoreIcon from "@material-ui/icons/ExpandMore";
 import { makeStyles } from "@material-ui/styles";
+import { useTheme } from "@material-ui/core/styles";
 import CheckCircleSharpIcon from "@material-ui/icons/CheckCircleSharp";
 import ClearOutlinedIcon from "@material-ui/icons/ClearOutlined";
 import CheckIcon from "@material-ui/icons/Check";
@@ -45,6 +46,7 @@ export const NodeGroup = (props) => {
   const [activeNGIndex, setActiveNGIndex] = useState(0);
   const [t] = useTranslation();
   const classes = useStyles();
+  const theme = useTheme();
 
   const { clusterDetails } = props;
 
@@ -64,7 +66,7 @@ export const NodeGroup = (props) => {
                 <IconButton disabled  style={{opacity: clusterDetails?.node_group_detail?.length > 0 ? "1" : "0" }}>
                   <CheckCircleSharpIcon
                     fontSize="12"
-                    style={{ color: "green" }}
+                    style={{ color: theme.palette.success.main }}
                   />
                 </IconButton>
               

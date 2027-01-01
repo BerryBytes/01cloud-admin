@@ -62,7 +62,6 @@ function* validateDnsPermission(payload) {
     if (payload.data.uploadBody) {
       const config = {
         headers: {
-          "Content-Type": "multipart/form-data",
           Authorization: "basic " + sessionToken,
         },
       };
@@ -133,7 +132,6 @@ function* createDns(payload) {
     if (payload.data.uploadBody) {
       const config = {
         headers: {
-          "Content-Type": "multipart/form-data",
           Authorization: "basic " + sessionToken,
         },
       };
@@ -198,7 +196,6 @@ function* updateDns(payload) {
     if (payload.data.uploadBody) {
       const config = {
         headers: {
-          "Content-Type": "multipart/form-data",
           Authorization: "basic " + sessionToken,
         },
       };

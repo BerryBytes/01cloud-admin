@@ -29,7 +29,6 @@ const fetchRegionsCall = async (sessionToken) => {
 const createClusterCall = async (sessionToken, payload) => {
   const config = {
     headers: {
-      "Content-Type": "multipart/form-data",
       Authorization: "basic " + sessionToken,
     },
   };
@@ -40,7 +39,6 @@ const createClusterCall = async (sessionToken, payload) => {
 const editClusterCall = async (sessionToken, payload, id) => {
   const config = {
     headers: {
-      "Content-Type": "multipart/form-data",
       Authorization: "basic " + sessionToken,
     },
   };

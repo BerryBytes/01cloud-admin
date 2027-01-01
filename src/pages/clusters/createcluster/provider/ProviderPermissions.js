@@ -19,7 +19,7 @@ import ClearOutlinedIcon from '@material-ui/icons/ClearOutlined';
 import { AppConstants } from '../../../../constants/appconstants';
 import { withTranslation } from 'react-i18next';
 
-const useStyles = () => ({
+const useStyles = (theme) => ({
     actions: {
         display: 'flex',
         justifyContent: 'center'
@@ -48,10 +48,10 @@ const useStyles = () => ({
         verticalAlign:"middle"
     },
     allowd:{
-        color:"green"
+        color:theme.palette.success.main
     },
     notallowd:{
-        color:"red"
+        color:theme.palette.error.main
     }
 
 });

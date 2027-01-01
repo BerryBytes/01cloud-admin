@@ -6,7 +6,7 @@ const useStyles = makeStyles((theme) =>
   createStyles({
     backdrop: {
       zIndex: theme.zIndex.appBar + 301,
-      color: '#fff',
+      color: theme.palette.common.white,
     },
   })
 );

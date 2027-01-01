@@ -15,6 +15,7 @@
 - [Available Commands](#available-commands)
 - [Docker](#docker)
 - [Quality and Security Checks](#quality-and-security-checks)
+- [Spec-Driven Development (Spec Kit)](#spec-driven-development-spec-kit)
 - [Deployment Notes](#deployment-notes)
 - [Contributing](#contributing)
 - [Security](#security)
@@ -23,7 +24,7 @@
 ## Overview
 
 <!-- The application is built with Create React App, React 16, Redux, Redux Saga, Material-UI v4, Auth0, and i18next.  -->
-This is a frontend app written primarily in React, TypeScript, and JavaScript. It is designed as an authenticated admin interface for 01cloud platform operators and internal teams who need to manage infrastructure, tenants, billing, marketplace items, and support workflows from a single web console.
+This is a frontend app written in JavaScript with React. It is designed as an authenticated admin interface for 01cloud platform operators and internal teams who need to manage infrastructure, tenants, billing, marketplace items, and support workflows from a single web console.
 
 ## Key Features
 
@@ -35,17 +36,19 @@ This is a frontend app written primarily in React, TypeScript, and JavaScript. I
 - Billing, invoices, gateways, deductions, and promo code administration
 - Support ticket workflows
 - Internationalization support with `i18next`
+- Light and dark theme, with a collapsible sidebar
 - Docker-based production build flow
 
 ## Tech Stack
 
 - React 16
-- React-Scripts
+- Vite 8 on Node.js 26 LTS
 - Redux and Redux Saga
 - Material-UI v4
 - Auth0 React SDK
 - Axios
-- Jest and React Testing Library
+- Jest 30 with Enzyme and React Testing Library
+- ESLint 9 (flat config)
 - Docker
 - Pre-commit, CodeSpell, Gitleaks, Stylelint, and Trivy
 
@@ -64,6 +67,9 @@ This is a frontend app written primarily in React, TypeScript, and JavaScript. I
 |   |-- theme/       # Material-UI theme configuration
 |   `-- locales/     # Translation files
 |-- .github/         # GitHub Actions workflows
+|-- .specify/        # Spec Kit constitution, templates and scripts
+|-- .claude/skills/  # Spec Kit skills for Claude Code
+|-- nginx/           # nginx config used by the production image
 |-- Dockerfile
 `-- .pre-commit-config.yaml
 ```
@@ -72,17 +78,17 @@ This is a frontend app written primarily in React, TypeScript, and JavaScript. I
 
 ### Prerequisites
 
-- Node.js 12.x or a compatible version already validated with this codebase
-- npm 6.x or later
+- Node.js 26 LTS (see `.nvmrc`; run `nvm use`)
+- npm 11 or later (bundled with Node.js 26)
 
-The Dockerfile currently uses `node:12-slim`, which is the safest version to match for local development unless you have already validated a newer Node.js version with this app.
+The Dockerfile uses `node:26-slim` for its build stages.
 
 ### Installation
 
 1. Install dependencies:
 
    ```bash
-   npm install
+   npm ci
    ```
 
 2. Create the runtime config file from the sample:
@@ -105,11 +111,11 @@ The Dockerfile currently uses `node:12-slim`, which is the safest version to mat
    npm start
    ```
 
-5. Open [http://localhost:3000](http://localhost:3000).
+5. Open [http://localhost:3000](http://localhost:3000) (the port is set in `vite.config.mts`).
 
 ## Runtime Configuration
 
-The application reads runtime settings from `public/config.js`, which is loaded by [`public/index.html`](/public/index.html). This file is intentionally gitignored, so local and deployed environments can provide different values without rebuilding the app.
+The application reads runtime settings from `public/config.js`, which is loaded as a plain script by [`index.html`](/index.html) and is not bundled. This file is intentionally gitignored, so local and deployed environments can provide different values without rebuilding the app.
 
 Start from [`public/config.sample.js`](/public/config.sample.js).
 
@@ -128,13 +134,14 @@ Start from [`public/config.sample.js`](/public/config.sample.js).
 
 | Command | Description |
 | --- | --- |
-| `npm start` | Starts the development server. |
-| `npm run build` | Creates a production build. |
+| `npm start` | Starts the Vite development server. |
+| `npm run build` | Creates a production build in `build/`. |
+| `npm run preview` | Serves the production build locally. |
 | `npm run generate-build-meta` | Generates build metadata used by the app. |
 | `npm run lint` | Run ESLint against `src/**/*.js`. |
 | `npm run lint:fix` | Runs ESLint with auto-fix for `src/**/*.js`. |
-| `npm test` | Run the test suite.
-| `npm run test:coverage` | Intended to run tests with coverage. Review current script behavior before depending on it in CI. |
+| `npm test` | Runs the Jest test suite. |
+| `npm run test:coverage` | Runs the Jest test suite with coverage. |
 
 ## Docker
 
@@ -147,11 +154,18 @@ docker build -t 01cloud-admin .
 The multi-stage Dockerfile:
 
 - installs dependencies
-- runs lint and test stages
+- has `lint` and `test` stages, which run only when targeted
 - creates a production build
-- serves the built assets from NGINX in the final image
+- serves the built assets from NGINX in the final image, using `nginx/default.conf`
 
-If you deploy with Docker, make sure `public/config.js` is available in the served static assets for the target environment.
+A plain `docker build .` builds only the final image and skips lint and tests. To run them in Docker:
+
+```bash
+docker build --target lint .
+docker build --target test .
+```
+
+The image does not contain `config.js`. Provide it at `/usr/share/nginx/html/config.js` for the target environment; in Kubernetes it is mounted from a ConfigMap.
 
 ## Quality and Security Checks
 
@@ -173,10 +187,35 @@ pre-commit install
 pre-commit run --all-files
 ```
 
+## Spec-Driven Development (Spec Kit)
+
+This repository is set up with [GitHub Spec Kit](https://github.com/github/spec-kit) for Claude Code.
+The project principles are in [`.specify/memory/constitution.md`](./.specify/memory/constitution.md), and the
+`/speckit-*` skills are in `.claude/skills/`.
+
+To set up the CLI once per machine:
+
+```bash
+uv tool install specify-cli
+specify check
+```
+
+Typical flow for a new feature, run inside Claude Code from the repository root:
+
+1. `/speckit-specify <what and why>` writes `specs/NNN-feature/spec.md`.
+2. `/speckit-clarify` (optional) resolves ambiguities.
+3. `/speckit-plan <tech choices>` writes `plan.md`.
+4. `/speckit-tasks` writes `tasks.md`.
+5. `/speckit-analyze` (optional) checks consistency.
+6. `/speckit-implement` builds it.
+7. `/speckit-converge` checks the code against the spec and adds any remaining work as tasks.
+
+To upgrade: `specify self upgrade`, then `specify integration upgrade claude`.
+
 ## Deployment Notes
 
 - `public/config.js` is ignored by Git and should be created per environment.
-- The app registers a service worker in production, so browser cache invalidation should be considered during rollouts.
+- The app no longer registers a service worker. `public/service-worker.js` unregisters any old worker left in browsers, so it must stay deployed. `index.html`, `config.js` and `meta.json` are served with `Cache-Control: no-cache`, so a rollout is picked up on the next page load.
 - The frontend expects a working backend API, Auth0 configuration, and WebSocket endpoint where applicable.
 - Because the application depends on runtime configuration, promoting the same build artifact across environments is possible if `config.js` is injected or replaced at deploy time.
 

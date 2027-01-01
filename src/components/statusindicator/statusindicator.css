@@ -1,17 +1,17 @@
 .successStep{
-    color:#53b43f;
+    color:var(--app-success);
 }
   
 .runningStep{
-  color:#f5c60b;
+  color:var(--app-warning);
 }
 
 .pendingStep{
-  color: rgb(196, 191, 191);
+  color: var(--app-text-disabled);
 }
 
 .failedStep {
-  color: #f30f0f;
+  color: var(--app-error);
 }
 
 .lds1-ring {

@@ -1,19 +1,21 @@
 import React from "react";
 import { LineChart } from "react-chartkick";
 import "chart.js";
+import { useTheme } from "@material-ui/core/styles";
 
 const LineChartComponent = ({
   data,
-  lineColor = "blue",
+  lineColor,
   xtitle = "",
   ytitle = "",
   suffix = "",
 }) => {
+  const theme = useTheme();
   return (
     <LineChart
       data={data}
       responsive={true}
-      colors={[lineColor]}
+      colors={[lineColor ?? theme.palette.primary.main]}
       curve={true}
       legend={false}
       dataset={{ paddingLeft: 1000 }}
@@ -21,7 +23,7 @@ const LineChartComponent = ({
       ytitle={ytitle}
       suffix={suffix}
       library={{
-        color: "red",
+        color: theme.palette.error.main,
         scales: {
           xAxes: [
             {

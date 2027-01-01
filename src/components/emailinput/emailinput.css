@@ -9,9 +9,9 @@
     text-align: left;
     line-height: 1.21428571em;
     padding: 0.8em 0.6em;
-    background: #fff;
-    border: 1px solid rgba(0, 0, 0, 0.23);
-    color: rgba(0, 0, 0, 0.87);
+    background: var(--app-paper);
+    border: 1px solid var(--app-divider);
+    color: var(--app-text);
     border-radius: 0.28571429rem;
     -webkit-transition: box-shadow 0.1s ease, border-color 0.1s ease;
     transition: box-shadow 0.1s ease, border-color 0.1s ease;

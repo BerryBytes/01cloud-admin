@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { makeStyles } from '@material-ui/core/styles';
+import { makeStyles, useTheme } from '@material-ui/core/styles';
 import Tabs from '@material-ui/core/Tabs';
 import Tab from '@material-ui/core/Tab';
 import Typography from '@material-ui/core/Typography';
@@ -53,6 +53,7 @@ export function TabPanel(props) {
 
 export function TicketOverView(props) {
     const classes = useStyles();
+    const theme = useTheme();
     const [value, setValue] = React.useState(0);
       
         React.useEffect(() => {    
@@ -101,7 +102,7 @@ export function TicketOverView(props) {
                     label="Back to the List"
                 />
             </div>
-          <Tabs value={value} onChange={handleChange} indicatorColor="primary" style={{borderBottom: '1px solid #ccc'}}>
+          <Tabs value={value} onChange={handleChange} indicatorColor="primary" style={{borderBottom: `1px solid ${theme.palette.divider}`}}>
             <Tab label="Overview" {...a11yProps(0)} data-test="overview-tab"/>
             <Tab label="Notes" {...a11yProps(1)} data-test="notes-tab" />
             <Tab label="Other Tickets" {...a11yProps(2)} data-test="otherticket-tab" /> 

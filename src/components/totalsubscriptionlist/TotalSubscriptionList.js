@@ -41,7 +41,7 @@ const TotalSubscriptionList = (props) => {
 
   return (
     <Card {...rest} className={clsx(classes.root, className)}>
-      <CardHeader title="Subscriptions" />
+      <CardHeader title="Subscriptions" titleTypographyProps={{ variant: "h5" }} />
       <Divider />
       <CardContent className={classes.content}>
         <div className={classes.inner}>

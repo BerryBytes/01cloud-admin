@@ -1,5 +1,5 @@
 import React from "react";
-import { makeStyles } from "@material-ui/styles";
+import { makeStyles, useTheme } from "@material-ui/core/styles";
 import { Grid, Paper, Typography } from "@material-ui/core";
 import Chart from "react-apexcharts";
 
@@ -34,13 +34,18 @@ const useStyles = makeStyles(() => ({
 
 export const UsageGaugeChart = (props) => {
   const classes = useStyles();
+  const theme = useTheme();
 
   const value = props.used / props.total;
   const series = [(value * 100).toFixed(2)]
   const options = {
+    // Axis, label and toolbar colours follow the light/dark theme.
+    theme: { mode: theme.palette.type },
     chart: {
       height: 350,
       type: "radialBar",
+      foreColor: theme.palette.text.secondary,
+      background: "transparent",
       toolbar: {
         show: true,
       },
@@ -52,14 +57,14 @@ export const UsageGaugeChart = (props) => {
         hollow: {
           margin: 0,
           size: "55%",
-          background: "#fff",
+          background: theme.palette.background.paper,
           image: undefined,
           imageOffsetX: 0,
           imageOffsetY: 0,
           position: "front",
         },
         track: {
-          background: "#b3b3b3",
+          background: theme.palette.divider,
           strokeWidth: 100,
           margin: 5, 
           dropShadow: {
@@ -76,7 +81,7 @@ export const UsageGaugeChart = (props) => {
           name: {
             
             show: true,
-            color: "#888",
+            color: theme.palette.text.secondary,
             fontSize: "15px",
           },
           value: {
@@ -103,17 +108,17 @@ export const UsageGaugeChart = (props) => {
         colorStops: [
           {
             offset: 0,
-            color: "#05eb46",
+            color: theme.palette.success.main,
             opacity: 1,
           },
           {
             offset: 65,
-            color: "#ffc400",
+            color: theme.palette.warning.main,
             opacity: 1,
           },
           {
             offset: 100,
-            color: "#ff3300",
+            color: theme.palette.error.main,
             opacity: 1,
           },
         ],
@@ -125,7 +130,7 @@ export const UsageGaugeChart = (props) => {
     labels: ["Used"],
   };
 
-  const colorArray = ["#32a72d", "#ff8100", "#e33434"];
+  const colorArray = [theme.palette.success.main, theme.palette.warning.main, theme.palette.error.main];
   const textColor = () => {
     if (value <= 0.65) return colorArray[0];
     else if (value <= 0.90) return colorArray[1];

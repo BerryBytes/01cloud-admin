@@ -27,11 +27,11 @@ import MoreVertIcon from "@material-ui/icons/MoreVert";
 export const StyledTableCell = withStyles((theme) => ({
   head: {
     backgroundColor: theme.palette.background.default,
-    color: "grey",
+    color: theme.palette.text.secondary,
     fontWeight: 500,
   },
   body: {
-    color: "#555",
+    color: theme.palette.text.secondary,
     fontSize: 14,
   },
 }))(TableCell);
@@ -251,7 +251,7 @@ export class Invitation extends Component {
                     <StyledTableCell data-test="email">
                       {invitation.email}
                     </StyledTableCell>
-                    <StyledTableCell data-test="email">
+                    <StyledTableCell data-test="created-at">
                     {getDateInStandardFormat(invitation.createdat)} 
                     </StyledTableCell>
                     <StyledTableCell data-test="company">

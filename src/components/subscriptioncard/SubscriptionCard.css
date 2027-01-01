@@ -4,10 +4,10 @@
 
 .SubscriptionCard-header{
 	max-width: 100% !important;
-	color: white;
-	background-color: #0057fa;
+	color: var(--app-primary-contrast);
+	background-color: var(--app-primary);
 	font-weight: bold;
-	border-bottom: 1px solid #B7B9CB;
+	border-bottom: 1px solid var(--app-divider);
 	display: flex;
 	justify-content: center;
 	align-items: center;
@@ -19,7 +19,7 @@
 	color: white;
 	background-color: #89acf4;
 	font-weight: bold;
-	border-bottom: 1px solid #B7B9CB;
+	border-bottom: 1px solid var(--app-divider);
 	display: flex;
 	justify-content: center;
 	align-items: center;
@@ -28,9 +28,9 @@
 
 .SubscriptionCard-pricing{
 	max-width: 100% !important;
-	color: white;
-	background-color: #0057fa;
-	border-bottom: 2px solid #B7B9CB;
+	color: var(--app-primary-contrast);
+	background-color: var(--app-primary);
+	border-bottom: 2px solid var(--app-divider);
 	display: flex;
 	justify-content: center;
 	align-items: center;
@@ -40,8 +40,8 @@
 .SubscriptionCard-pricing-disabled{
 	max-width: 100% !important;
 	color: white;
-	background-color: #f9f6f6;
-	border-bottom: 2px solid #B7B9CB;
+	background-color: var(--app-surface-muted);
+	border-bottom: 2px solid var(--app-divider);
 	display: flex;
 	justify-content: center;
 	align-items: center;
@@ -50,8 +50,8 @@
 
 .SubscriptionCard-content {
 	max-width: 100% !important;
-	color: white;
-	background-color: #0057fa;
+	color: var(--app-primary-contrast);
+	background-color: var(--app-primary);
 	display: flex;
 	justify-content: center;
 	align-items: center;
@@ -61,7 +61,7 @@
 .SubscriptionCard-content-disabled {
 	max-width: 100% !important;
 	color: white;
-	background-color: #f9f6f6;
+	background-color: var(--app-surface-muted);
 	display: flex;
 	justify-content: center;
 	align-items: center;
@@ -76,7 +76,7 @@
 }
 
 .sc-contentText-disabled{
-	color : #43425D;
+	color : var(--app-text);
 	margin-bottom : 12px;
 	margin-top: 0px;
 }
@@ -89,7 +89,7 @@
 }
 
 .sc-coreText-disabled{
-	color : #43425D;
+	color : var(--app-text);
 	margin-bottom : 12px;
 	margin-top: 6px;
 }
@@ -100,7 +100,7 @@
 }
 
 .price-disabled {
-	color:#a6a3ae;
+	color:var(--app-text-disabled);
 	font-size: 20px;
 }
 
@@ -113,7 +113,7 @@
 
 .perMonth-disabled{
 	font-size: 16px;
-	color: #43425D;
+	color: var(--app-text);
 	position: relative;
 	left: 4%;
 }

@@ -79,8 +79,8 @@ const TotalSubscriptionChart = (props) => {
           theme.palette.secondary.main,
         ],
         borderWidth: 8,
-        borderColor: theme.palette.white,
-        hoverBorderColor: theme.palette.white,
+        borderColor: theme.palette.background.paper,
+        hoverBorderColor: theme.palette.background.paper,
       },
     ],
     labels: subData.labels,
@@ -101,7 +101,7 @@ const TotalSubscriptionChart = (props) => {
       intersect: false,
       borderWidth: 1,
       borderColor: theme.palette.divider,
-      backgroundColor: theme.palette.white,
+      backgroundColor: theme.palette.background.paper,
       titleFontColor: theme.palette.text.primary,
       bodyFontColor: theme.palette.text.secondary,
       footerFontColor: theme.palette.text.secondary,
@@ -127,7 +127,7 @@ const TotalSubscriptionChart = (props) => {
 
   return (
     <Card {...rest} className={clsx(classes.root, className)}>
-      <CardHeader title="Subscription Percentage" />
+      <CardHeader title="Subscription Percentage" titleTypographyProps={{ variant: "h5" }} />
       <Divider />
       <CardContent>
         <div className={classes.chartContainer}>

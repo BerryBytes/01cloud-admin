@@ -1,10 +1,15 @@
 import React, { Component } from "react";
 import { Link as RouterLink } from "react-router-dom";
 import Drawer from "@material-ui/core/Drawer";
+import IconButton from "@material-ui/core/IconButton";
+import Tooltip from "@material-ui/core/Tooltip";
+import ChevronLeftIcon from "@material-ui/icons/ChevronLeft";
+import ChevronRightIcon from "@material-ui/icons/ChevronRight";
 import SidebarNav from "./sidebarnav/SidebarNav";
-import { withStyles } from "@material-ui/core/styles";
+import { withStyles, withTheme } from "@material-ui/core/styles";
 import Hidden from "@material-ui/core/Hidden";
 import styleConstants from "../../theme/styleConstants";
+import { useSidebar } from "../../containers/layout/SidebarContext";
 
 import { compose } from "redux";
 import paths from "../../constants/paths";
@@ -14,49 +19,56 @@ const useStyles = (theme) => ({
   flex: {
     display: "flex",
     flexDirection: "column",
-    padding: "0px 0px 10px 0px",
-    transition: "box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1) 0ms",
+    minHeight: "100%",
   },
   flexItem: {
-    margin: "0px 0px 10px 0px",
+    flexGrow: 1,
+    paddingBottom: theme.spacing(2),
   },
   drawer: {
     [theme.breakpoints.up("lg")]: {
-      width: styleConstants.drawerWidth,
       flexShrink: 0,
     },
   },
   drawerPaper: {
     width: styleConstants.drawerWidth,
-    background: "#0057fa",
-    boxShadow:
-      "0px 3px 3px -2px darkgray, 0px 1px 1px 0px darkgray, 0px 1px 33px 0px rgba(0,0,0,0.12)",
+    overflowX: "hidden",
+    background: theme.palette.background.sidebar,
+    borderRight: `1px dashed ${theme.palette.divider}`,
+    transition: theme.transitions.create("width", { duration: theme.transitions.duration.shorter }),
     scrollbarWidth: "thin",
-    scrollbarColor: "rgb(105 146 222) rgba(0, 0, 0, 0)",
-    '&::-webkit-scrollbar': {
-      width: "0.5em"
+    scrollbarColor: `${theme.palette.background.neutral} transparent`,
+    "&::-webkit-scrollbar": {
+      width: "0.4em",
     },
-    '&::-webkit-scrollbar-thumb': {
-      backgroundColor: 'rgb(105 146 222)',
+    "&::-webkit-scrollbar-thumb": {
+      backgroundColor: theme.palette.background.neutral,
       borderRadius: 6,
-      '&:hover': {
-        backgroundColor: "rgb(147 174 225)"
-      }
     },
-    '&:not(:hover)': {
-      scrollbarColor: "rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
-      '&::-webkit-scrollbar-thumb': {
-        backgroundColor: 'rgba(0, 0, 0, 0)',
-      },
-    }
   },
-  navLogo: {
-    marginTop: 30,
-    marginBottom: 20,
+  drawerPaperCollapsed: {
+    width: styleConstants.drawerMiniWidth,
   },
   logoContainer: {
-    margin: "0px 0px 10px 0px",
-    alignSelf: "center",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    height: styleConstants.appBarHeight,
+    margin: theme.spacing(1, 0, 2),
+  },
+  navLogo: {
+    height: 36,
+    maxWidth: "80%",
+    objectFit: "contain",
+  },
+  navLogoCollapsed: {
+    height: 22,
+  },
+  collapseRow: {
+    display: "flex",
+    justifyContent: "center",
+    padding: theme.spacing(1),
+    borderTop: `1px dashed ${theme.palette.divider}`,
   },
 });
 
@@ -66,23 +78,27 @@ export class SideBar extends Component {
     this.state = {};
   }
 
-  render() {
-    const { classes, mobileOpen, drawerToggle } = this.props;
-    const drawer = (
+  renderDrawer(collapsed) {
+    const { classes, theme } = this.props;
+    const logo = theme?.palette?.type === "dark" ? "/images/logos/logo-white.svg" : "/images/logos/logo-blue.svg";
+    return (
       <div className={classes.flex} data-test="drawer-container">
         <RouterLink to={paths.DASHBOARD} className={classes.logoContainer}>
           <img
-            alt="Logo"
-            height="40"
-            className={classes.navLogo}
-            src="/images/logos/logo-white.svg"
+            alt="01 Cloud"
+            className={`${classes.navLogo} ${collapsed ? classes.navLogoCollapsed : ""}`}
+            src={logo}
           />
         </RouterLink>
         <div className={classes.flexItem}>
-          <SidebarNav />
+          <SidebarNav collapsed={collapsed} />
         </div>
       </div>
     );
+  }
+
+  render() {
+    const { classes, mobileOpen, drawerToggle, collapsed = false, toggleCollapsed } = this.props;
 
     return (
       <div className={classes.drawer} data-test="sidebar-container">
@@ -96,21 +112,35 @@ export class SideBar extends Component {
               paper: classes.drawerPaper,
             }}
             ModalProps={{
-              keepMounted: true, 
+              keepMounted: true,
             }}
           >
-            {drawer}
+            {this.renderDrawer(false)}
           </Drawer>
         </Hidden>
         <Hidden mdDown implementation="css">
           <Drawer
             classes={{
-              paper: classes.drawerPaper,
+              paper: `${classes.drawerPaper} ${collapsed ? classes.drawerPaperCollapsed : ""}`,
             }}
             variant="permanent"
             open
           >
-            {drawer}
+            {this.renderDrawer(collapsed)}
+            {toggleCollapsed && (
+              <div className={classes.collapseRow}>
+                <Tooltip title={collapsed ? "Expand menu" : "Collapse menu"} placement="right">
+                  <IconButton
+                    size="small"
+                    onClick={toggleCollapsed}
+                    aria-label={collapsed ? "Expand menu" : "Collapse menu"}
+                    data-test="sidebar-collapse-toggle"
+                  >
+                    {collapsed ? <ChevronRightIcon /> : <ChevronLeftIcon />}
+                  </IconButton>
+                </Tooltip>
+              </div>
+            )}
           </Drawer>
         </Hidden>
       </div>
@@ -118,4 +148,12 @@ export class SideBar extends Component {
   }
 }
 
-export default (compose(withStyles)(useStyles)(SideBar));
+// Passes the desktop collapse state from SidebarProvider to the class component.
+function withSidebar(WrappedComponent) {
+  return function SidebarConsumer(props) {
+    const { collapsed, toggleCollapsed } = useSidebar();
+    return <WrappedComponent {...props} collapsed={collapsed} toggleCollapsed={toggleCollapsed} />;
+  };
+}
+
+export default withSidebar(compose(withStyles)(useStyles)(withTheme(SideBar)));

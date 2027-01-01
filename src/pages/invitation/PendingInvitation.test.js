@@ -289,11 +289,12 @@ describe('Invitation Page Testing', () => {
       expect(handleInvite).toHaveBeenCalled()
     })
 
-    it("should render 7 columns inside TableHead", () => {
+    it("should render 8 columns inside TableHead", () => {
+      // #, User, Email, Created At, Company, Role, Purpose, Actions
       const wrapper = findByTestAttr(component, "invite-table")
       const head = wrapper.find(TableHead)
       const cells = head.find(StyledTableCell)
-      expect(cells.length).toBe(7)
+      expect(cells.length).toBe(8)
     })
 
     it("should render no pending when current view is 1 and list is empty", () => {
@@ -321,21 +322,21 @@ describe('Invitation Page Testing', () => {
       });
 
       it('should call handleAgree  when called handle Agree is called', () => {
-          component.instance().approveAgreeHandler = approveAgreeHandler;
+          component.instance().agreeHandler = approveAgreeHandler;
           const wrapper = findByTestAttr(component, 'approve-popup');
           wrapper.props().handleAgree()
           expect(approveAgreeHandler).toHaveBeenCalled()
       })
 
       it('should call handleDisAgree  when called handleDisAgree is called', () => {
-          component.instance().approveDisagreeHandler = approveDisagreeHandler;
+          component.instance().disagreeHandler = approveDisagreeHandler;
           const wrapper = findByTestAttr(component, 'approve-popup');
           wrapper.props().handleDisAgree()
           expect(approveDisagreeHandler).toHaveBeenCalled()
       })
 
       it('should open the approve popup once the approve has been clicked', () => {
-          component.setState({ isApprovePopupOpened: true });
+          component.setState({ isPopupOpened: true });
           const wrapper = findByTestAttr(component, 'approve-popup');
           expect(wrapper.props().open).toBeTruthy()
       })

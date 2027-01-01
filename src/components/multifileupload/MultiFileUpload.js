@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader, Grid } from "@material-ui/core";
-import { makeStyles } from "@material-ui/core/styles";
+import { makeStyles, useTheme } from "@material-ui/core/styles";
 import React, { useCallback, useEffect, useState } from "react";
 import { useDropzone } from "react-dropzone";
 import { connect } from "react-redux";
@@ -16,10 +16,10 @@ const useStyles = makeStyles((theme) => ({
     backgroundColor: theme?.palette?.background?.paper,
   },
   spanStyle: {
-    color: "#0057fa",
+    color: theme.palette.primary.main,
   },
   labelStyle: {
-    color: "black",
+    color: theme.palette.text.primary,
     fontWeight: "bolder",
     textAlign: "start",
     marginBottom: theme.spacing(1),
@@ -38,15 +38,15 @@ const useStyles = makeStyles((theme) => ({
 
 const getColor = (props) => {
   if (props.isDragAccept) {
-    return "#00e676";
+    return props.$colors?.accept;
   }
   if (props.isDragReject) {
-    return "#ff1744";
+    return props.$colors?.reject;
   }
   if (props.isDragActive) {
-    return "#2196f3";
+    return props.$colors?.active;
   }
-  return "#eeeeee";
+  return props.$colors?.idle;
 };
 
 const Container = styled.div`
@@ -58,13 +58,21 @@ const Container = styled.div`
   border-radius: 2px;
   border-color: ${(props) => getColor(props)};
   border-style: dashed;
-  color: black;
+  color: ${(props) => props.$colors?.text};
   outline: none;
   transition: border 0.24s ease-in-out;
 `;
 
 export function MultiFileUpload(props) {
   const classes = useStyles();
+  const theme = useTheme();
+  const dropzoneColors = {
+    accept: theme.palette.success.main,
+    reject: theme.palette.error.main,
+    active: theme.palette.info.main,
+    idle: theme.palette.divider,
+    text: theme.palette.text.primary,
+  };
   const [uploaded, setUploaded] = useState([]);
 
   const uploadCallback = (data, _file) => {
@@ -134,6 +142,7 @@ export function MultiFileUpload(props) {
                   isDragAccept,
                   isDragReject,
                 })}
+                $colors={dropzoneColors}
               >
                 <input {...getInputProps()} />
                 {uploaded?.length <= 0 ? (

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { makeStyles } from '@material-ui/core/styles';
+import { makeStyles, useTheme } from '@material-ui/core/styles';
 import clsx from 'clsx';
 import Card from '@material-ui/core/Card';
 import CardHeader from '@material-ui/core/CardHeader';
@@ -40,6 +40,7 @@ const useStyles = makeStyles((theme) => ({
 
 export function OrganizationMembers(props) {
   const classes = useStyles();
+  const theme = useTheme();
   const [expanded, setExpanded] = useState(true);
 
   const handleExpandClick = () => {
@@ -88,7 +89,7 @@ export function OrganizationMembers(props) {
                                 <StyledTableRow>
                                   <StyledTableCell>
                                     <Typography color="primary" variant="h5" data-test="member-icon">
-                                        { member.icon ? <img src={member.icon} alt="user-avatar" className={classes.imgIcon}/>  : <PersonOutlineIcon className={classes.imgIcon} style={{color: "#0057fa"}} /> }       
+                                        { member.icon ? <img src={member.icon} alt="user-avatar" className={classes.imgIcon}/>  : <PersonOutlineIcon className={classes.imgIcon} style={{color: theme.palette.primary.main}} /> }       
                                     </Typography>
                                   </StyledTableCell>
                                   <StyledTableCell align="left">

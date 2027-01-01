@@ -5,18 +5,22 @@ import InfoIcon from '@material-ui/icons/Info';
 import WarningIcon from '@material-ui/icons/Warning';
 import HelpIcon from '@material-ui/icons/Help';
 import { toast } from 'react-toastify';
+import { useTheme } from '@material-ui/core/styles';
 
-export const Message = ({ msg, icon }) => (
+export const Message = ({ msg, icon }) => {
+    const theme = useTheme();
+    return (
     <>
         <Grid container direction="row" data-test="main-container">
             <Grid item data-test="icon">{icon}</Grid>
       &nbsp;&nbsp;&nbsp;
             <Grid item>
-                <Typography variant="subtitle1" style={ { color : 'white' } } data-test="message">{msg}</Typography>
+                <Typography variant="subtitle1" style={ { color : theme.palette.common.white } } data-test="message">{msg}</Typography>
             </Grid>
         </Grid>
     </>
-);
+    );
+};
 
 const ToastConfig = {
   default(msg) { 

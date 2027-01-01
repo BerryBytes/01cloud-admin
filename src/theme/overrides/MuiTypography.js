@@ -1,5 +1,5 @@
-export default {
+export default () => ({
   gutterBottom: {
-    marginBottom: '1.5rem'
+    marginBottom: '1.5rem',
   },
-};
+});

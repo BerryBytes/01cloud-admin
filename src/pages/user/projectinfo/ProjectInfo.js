@@ -1,6 +1,6 @@
 import React, { Component } from "react";
 import { withTranslation } from "react-i18next";
-import { withStyles, makeStyles } from "@material-ui/core/styles";
+import { withStyles, makeStyles, useTheme } from "@material-ui/core/styles";
 import { fetchProjectApps, fetchProjectInfo } from "./redux/actions";
 import { spaceConversion, coreConversion } from "../../../helpers/utils";
 import { fetchUserInfo } from "../userinfo/redux/actions";
@@ -41,11 +41,11 @@ import BackButton from "../../../components/button/BackButton";
 export const StyledTableCell = withStyles((theme) => ({
   head: {
     backgroundColor: theme.palette.background.default,
-    color: "grey",
+    color: theme.palette.text.secondary,
     fontWeight: 500,
   },
   body: {
-    color: "#555",
+    color: theme.palette.text.secondary,
     fontSize: 14,
   },
 }))(TableCell);
@@ -77,6 +77,7 @@ export function Row(props) {
   const { row, ind } = props;
   const [open, setOpen] = React.useState(false);
   const classes = useRowStyles();
+  const theme = useTheme();
 
   return (
     <>
@@ -110,7 +111,7 @@ export function Row(props) {
       </TableRow>
       <TableRow>
         <TableCell
-          style={{ paddingBottom: 0, paddingTop: 0, background: "#eeeeee" }}
+          style={{ paddingBottom: 0, paddingTop: 0, background: theme.palette.background.tableHead }}
           colSpan={12}
         >
           <Collapse in={open} data-test="collapse" timeout="auto" unmountOnExit>

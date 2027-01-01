@@ -4,30 +4,48 @@ import Header from '../pages/header/Header'
 import SideBar from '../pages/sidebar'
 import Breadcrumb from '../pages/header/Breadcrumb'
 import { makeStyles } from '@material-ui/core/styles';
-import styleConstants from '../theme/styleConstants'
 import { hasValidSessionSelector } from '../pages/login/redux/selectors';
 import { useSelector } from 'react-redux'
 import paths from '../constants/paths';
+import { useSidebar, sidebarWidth } from './layout/SidebarContext';
 
-const useStyles = makeStyles(theme => ({
-  toolbar: theme.mixins.toolbar,
-  content: {
-    padding : '2rem',
-    [ theme.breakpoints.up('lg') ]: {
-      marginLeft: styleConstants.drawerWidth,
-    }
-  },
-  breadcrumb: {
-    padding : '1rem 2rem 0rem 2rem',
-    [ theme.breakpoints.up('lg') ]: {
-      marginLeft: styleConstants.drawerWidth,
-    }
-  },
-}));
+// Static classes for each sidebar state: JSS function rules do not
+// reliably update nested media queries when their props change.
+const useStyles = makeStyles(theme => {
+  const offsetTransition = theme.transitions.create('margin-left', { duration: theme.transitions.duration.shorter });
+  return {
+    toolbar: theme.mixins.toolbar,
+    content: {
+      padding: theme.spacing(3),
+      transition: offsetTransition,
+      [ theme.breakpoints.up('md') ]: {
+        padding: theme.spacing(3, 5, 5),
+      },
+    },
+    breadcrumb: {
+      padding: theme.spacing(2, 3, 0),
+      transition: offsetTransition,
+      [ theme.breakpoints.up('md') ]: {
+        padding: theme.spacing(2, 5, 0),
+      },
+    },
+    offsetExpanded: {
+      [ theme.breakpoints.up('lg') ]: {
+        marginLeft: sidebarWidth(false),
+      },
+    },
+    offsetCollapsed: {
+      [ theme.breakpoints.up('lg') ]: {
+        marginLeft: sidebarWidth(true),
+      },
+    },
+  };
+});
 
 const PrivateRoute = ({ component: Component, ...rest }) => {
-  
+  const { collapsed } = useSidebar();
   const classes = useStyles();
+  const offset = collapsed ? classes.offsetCollapsed : classes.offsetExpanded;
   const [ mobileOpen, setMobileOpen ] = React.useState(false);
   const handleDrawerToggle = () => {
     setMobileOpen(!mobileOpen);
@@ -41,11 +59,14 @@ const PrivateRoute = ({ component: Component, ...rest }) => {
         hasValidSession ? (
             <>
                 <Header drawerToggle = { handleDrawerToggle }/>
-                <div className={ classes.breadcrumb }> 
+                {/* The app bar is fixed; offset content by its height so the
+                    breadcrumb is not hidden behind it. */}
+                <div className={ classes.toolbar } />
+                <div className={ `${classes.breadcrumb} ${offset}` }>
                   <Breadcrumb />
                 </div>
                 <SideBar drawerToggle = { handleDrawerToggle } mobileOpen = { mobileOpen }/>
-                <div className={ classes.content }> 
+                <div className={ `${classes.content} ${offset}` }>
                     <Component { ...props } />
                 </div>
             </>
